@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lámpara Seno · maqueta 3D</title>
+<meta name="claude:search" content="Maqueta 3D interactiva de una lámpara colgante de comedor con dos ondas de luz LED, caja de techo con motor, tambores y cuerdas que la suben y bajan. Se pulsan los mecanismos de pared (encendido, regulador, subir y bajar), se ve el mecanismo por dentro, el despiece y la lista de piezas. Estilo de comedor de noche con luz cálida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante y tranquilo, un comedor de noche.
+   IDEA: una maqueta de interiorismo que funciona: se toca la pared y la lámpara responde.
+   PICTURE: la escena 3D grande, con la lámpara, la caja del techo y la placa de mecanismos.
+   COLOUR and TYPE: noche cálida (marrón casi negro), luz 2700 K ámbar como acento; Outfit.
+   LAYOUT: título corto, escena a todo ancho, debajo placa de pared + estado, y piezas. */
+:root{color-scheme:dark;--bg:#15110e;--panel:#1f1a16;--line:#3a3129;--ink:#f3ece3;--mute:#b6a998;--amber:#ffb85c;--glow:#ffd9a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:clamp(10px,2vw,24px) max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(24px,3.6vw,40px)}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+</style>
+<header>
+  <h1>Lámpara Seno</h1>
+</header>
+
+<style>
+.stage{position:relative;height:min(68vh,640px);min-height:380px;margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#0e0b09;border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.tools{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.tools button{pointer-events:auto;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#15110ecc;backdrop-filter:blur(6px);cursor:pointer;font-size:14px}
+.tools button[aria-pressed=true]{background:var(--amber);color:#2a1a06;border-color:var(--amber)}
+.tools .sep{flex:1}
+#tip{position:absolute;left:10px;bottom:10px;max-width:min(420px,calc(100% - 150px));background:#15110ee6;border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;font-size:14px;display:none}
+#tip b{color:var(--glow)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.remote{position:absolute;right:12px;bottom:12px;background:#f4f1ec;border-radius:18px;padding:10px;display:grid;gap:8px;width:clamp(120px,15vw,150px);box-shadow:0 12px 30px #000a;color:#3b332b;touch-action:none;user-select:none}
+.remote .h{font-size:13px;text-align:center;color:#6b6157;line-height:1.2}.remote .h b{display:block;font-size:24px;color:#2a2219}
+.remote button{min-height:64px;border-radius:12px;border:1px solid #cfc8bd;background:linear-gradient(#fff,#ece7df);cursor:pointer;color:#3b332b;font-size:26px;line-height:1;touch-action:none}
+.remote button.on,.remote button[aria-pressed=true]{background:#ffe2b8;border-color:#e0a95a}
+.remote .lt{min-height:48px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.remote .lt i{width:10px;height:10px;border-radius:50%;background:#c9c1b5}.remote .lt[aria-pressed=true] i{background:#ff9a2a;box-shadow:0 0 8px #ff9a2a}
+.remote input{width:100%;accent-color:#c8862f}
+.remote small{font-size:12px;text-align:center;color:#6b6157;line-height:1.2}
+@media(max-width:600px){.stage{height:calc(100svh - 64px);min-height:460px;max-height:760px;margin:0 8px}.remote{left:8px;right:8px;bottom:8px;width:auto;padding:8px;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}.remote small,.remote input{display:none}.remote button{min-height:52px}.remote .h b{font-size:18px}#tip{bottom:84px;max-width:calc(100% - 20px)}}
+
+</style>
+<div class="stage" id="stage">
+  <div id="loading">Cargando la maqueta 3D…</div>
+  <div class="tools">
+    <button data-cam="general" aria-pressed="true">General</button>
+    <button data-cam="lampara">Lámpara</button>
+    <button data-cam="caja">Caja del techo</button>
+    <button data-cam="pared">Pared</button>
+    <span class="sep"></span>
+    <button id="tInside" aria-pressed="false">Ver por dentro</button>
+    <button id="tExplode" aria-pressed="false">Despiece</button>
+  </div>
+  <div id="tip"></div>
+  <div class="remote" role="group" aria-label="Mandos de pared">
+    <div class="h">altura<b id="oH">70 cm</b></div>
+    <button id="oUp" aria-label="Subir lámpara">▲</button>
+    <button id="oDn" aria-label="Bajar lámpara">▼</button>
+    <small>pulsa para mover, otra vez para parar</small>
+    <button class="lt" id="oS1" aria-pressed="true"><i></i>Luz</button>
+    <input id="oDim" type="range" min="10" max="100" value="80" aria-label="Intensidad">
+  </div>
+</div>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.plate{background:#f4f1ec;border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;box-shadow:0 1px 0 #fff inset,0 14px 30px #0008}
+@media(max-width:520px){.plate{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mod{background:#fbfaf7;border:1px solid #d9d3ca;border-radius:10px;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#3b332b;text-align:center}
+.mod small{font-size:13px;line-height:1.2;color:#6b6157}
+.rock{width:100%;min-height:64px;border-radius:8px;border:1px solid #cfc8bd;background:linear-gradient(#fff,#ece7df);cursor:pointer;position:relative}
+.rock::after{content:"";position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#c9c1b5}
+.rock[aria-pressed=true]{background:linear-gradient(#ece7df,#fff)}
+.rock[aria-pressed=true]::after{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.knob{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#ddd6cc);border:1px solid #cfc8bd;position:relative}
+.knob i{position:absolute;left:50%;top:6px;width:3px;height:16px;margin-left:-1.5px;background:#7a6e61;border-radius:2px;transform-origin:50% 25px}
+.mod input[type=range]{width:100%;accent-color:#c8862f}
+.updn{display:grid;gap:6px;width:100%}
+.updn button{min-height:44px;border-radius:8px;border:1px solid #cfc8bd;background:linear-gradient(#fff,#ece7df);cursor:pointer;color:#3b332b;font-size:18px;touch-action:none;user-select:none}
+.updn button.on{background:#ffe2b8}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat h2{font-size:20px;margin-bottom:10px}
+.big{font-size:clamp(34px,5vw,46px);font-weight:600;line-height:1;color:var(--glow);white-space:nowrap}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:12px;font-size:15px}
+.rows dt{color:var(--mute)}.rows dd{margin:0;text-align:right;white-space:nowrap}
+.gauge{height:8px;background:#ffffff14;border-radius:8px;margin-top:10px;overflow:hidden}.gauge b{display:block;height:100%;background:var(--amber);width:0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band">
+  <div class="ctl">
+    <div>
+      <h2 style="font-size:22px;margin-bottom:12px">Mecanismos de pared</h2>
+      <div class="plate" role="group" aria-label="Placa de mecanismos">
+        <div class="mod"><button class="rock" id="bS2" aria-pressed="false" aria-label="Luz del sofá"></button><small>S2 · sofá</small></div>
+        <div class="mod"><button class="rock" id="bS3" aria-pressed="false" aria-label="LED perimetral"></button><small>S3 · LED perimetral</small></div>
+        <div class="mod"><button class="rock" id="bS1" aria-pressed="true" aria-label="Luz de la mesa"></button><small>S1 · mesa</small></div>
+        <div class="mod"><div class="knob" aria-hidden="true"><i id="knobI"></i></div><input id="dim" type="range" min="10" max="100" value="80" aria-label="Intensidad"><small>D1 · intensidad <span id="dimV">80 %</span></small></div>
+        <div class="mod"><div class="updn"><button id="bUp" aria-label="Subir lámpara">▲</button><button id="bDn" aria-label="Bajar lámpara">▼</button></div><small>P1 · sube / baja</small></div>
+      </div>
+      <p class="note">Funciona como una persiana: ▲ sube hasta el techo y ▼ baja hasta 70 cm sobre la mesa con una sola pulsación. Para detenerla a otra altura, vuelve a pulsar el mismo botón; si pulsas el contrario, cambia de sentido. El movimiento va el doble de rápido que el real.</p>
+    </div>
+    <div class="stat" aria-live="polite">
+      <h2>Estado</h2>
+      <div class="big" id="hTxt">70 cm</div>
+      <div style="color:var(--mute);font-size:14px">altura de la lámpara sobre la mesa</div>
+      <div class="gauge"><b id="gauge"></b></div>
+      <dl class="rows">
+        <dt>Motor</dt><dd id="sMot">parado</dd>
+        <dt>Final de carrera (arriba)</dt><dd id="sFc">libre</dd>
+        <dt>Cuerda enrollada en cada tambor</dt><dd id="sRope">0 cm</dd>
+        <dt>Vueltas del tambor</dt><dd id="sTurns">0,0</dd>
+        <dt>Luz de la mesa</dt><dd id="sLight">80 %</dd>
+        <dt>Fuente 12 V (fase fija)</dt><dd>siempre encendida</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.parts h3{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.parts ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.parts button{width:100%;display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left}
+.parts button span:last-child{color:var(--mute);white-space:nowrap}
+.parts button[aria-pressed=true]{border-color:var(--amber);background:#2c2117}
+.parts button[aria-pressed=true] span:first-child{color:var(--glow)}
+</style>
+<section class="band" style="padding-top:0">
+  <h2 style="font-size:22px;margin-bottom:4px">Todas las piezas</h2>
+  <p class="note" style="margin:0 0 14px">Toca una pieza para resaltarla en la escena. Las cantidades son las de la lista de impresión y de compra. Las medidas son las de los STL; los colores y la luz son aproximados.</p>
+  <div class="parts" id="parts"></div>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.dl h3{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.dl ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dl li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.dl a{color:var(--glow);overflow-wrap:anywhere}.dl span{color:var(--mute);white-space:nowrap;font-size:14px}
+</style>
+<section class="band" style="padding-top:0" id="descargas">
+  <h2 style="font-size:22px;margin-bottom:14px">Descargas</h2>
+  <div class="dl">
+    <div><h3>Documentación</h3><ul><li><a href="esquema/esquema_electrico.pdf">Esquema eléctrico (PDF)</a><span>64 KB</span></li><li><a href="esquema/esquema_electrico.png">Esquema eléctrico (imagen)</a><span>353 KB</span></li><li><a href="GUIA-MONTAJE.md">Guía de montaje y lista de compra</a><span>6 KB</span></li></ul></div>
+    <div><h3>Piezas para imprimir · con contraseña</h3>
+      <form class="lock" id="lock">
+        <p>Los STL y los generadores no son de descarga libre. Si quieres imprimir la lámpara, pide la contraseña al autor.</p>
+        <label for="pw">Contraseña</label>
+        <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button id="pwGo">Descargar</button></div>
+        <p id="pwMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+.lock{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;display:grid;gap:8px}
+.lock p{margin:0;font-size:14px;color:var(--mute)}.lock label{font-size:14px}
+.lock .row{display:flex;gap:8px}.lock input{flex:1;min-height:44px;font:16px Outfit,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#120e0b;color:var(--ink)}
+.lock button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--amber);color:#2a1a06;font-weight:600;cursor:pointer}
+.lock button:disabled{opacity:.6}#pwMsg.err{color:#ff8a7a}#pwMsg.ok{color:var(--glow)}
+</style>
+<script>
+{
+const f = document.getElementById("lock"), msg = document.getElementById("pwMsg"), btn = document.getElementById("pwGo");
+const say = (t, c = "") => { msg.textContent = t; msg.className = c; };
+f.addEventListener("submit", async e => {
+  e.preventDefault(); btn.disabled = true;
+  try {
+    if (!crypto.subtle) throw new Error("Este navegador no permite descifrar aquí (hace falta https).");
+    say("Descargando el paquete cifrado…");
+    const r = await fetch("descargas/piezas.enc"); if (!r.ok) throw new Error("No se encuentra el paquete.");
+    const b = new Uint8Array(await r.arrayBuffer());
+    if (new TextDecoder().decode(b.slice(0,5)) !== "SENO1") throw new Error("Paquete dañado.");
+    say("Comprobando la contraseña…");
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(document.getElementById("pw").value), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b.slice(5,21), iterations:250000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    let zip;
+    try { zip = await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(21,33)}, key, b.slice(33)); }
+    catch { say("Contraseña incorrecta. Pídesela al autor de la lámpara.", "err"); return; }
+    const url = URL.createObjectURL(new Blob([zip], {type:"application/zip"}));
+    const a = document.createElement("a"); a.href = url; a.download = "lampara-seno-piezas.zip"; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    say("Listo: se ha descargado lampara-seno-piezas.zip", "ok");
+  } catch (err) { say(err.message, "err"); }
+  finally { btn.disabled = false; }
+});
+}
+</script>
+
+<style>
+.about p{margin:0;color:var(--mute);max-width:70ch}
+</style>
+<section class="band about" style="padding-top:0">
+  <h2 style="font-size:22px;margin-bottom:8px">Sobre la maqueta</h2>
+  <p>La lámpara de la mesa del comedor, completa: la caja del techo con el motor, los tambores, las cuerdas que la suben y bajan, y los mecanismos de pared. Gira la escena con el dedo y usa los mandos de pared que hay sobre la escena: ▲ y ▼ funcionan como una persiana: una pulsación la mueve hasta el final y otra la para.</p>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CAT = {
+  base_tramo:["Lámpara (PETG negro)","Mitad de tramo de la onda",18,"Media base de 240 mm. Se atornillan dos mitades, desplazadas medio tramo."],
+  base_medio:["Lámpara (PETG negro)","Mitad de inicio y de final",4,"Medios tramos de 120 mm para los extremos (base_medio_inicio y base_medio_final)."],
+  difusor:["Lámpara (PETG blanco)","Difusor (cúpula)",10,"Va encajado en las ranuras, debajo de la tira COB de 24 V."],
+  separador:["Lámpara (PETG negro)","Separador liso",4,"Une las dos ondas en los cruces intermedios."],
+  cuelgue:["Lámpara (PETG negro)","Separador de cuelgue",5,"Lleva el agujero para la cuerda; uno de ellos lleva también el paso del cable."],
+  tapa_lamp:["Lámpara (PETG negro)","Tapa de extremo de la onda",4,"Cierra las puntas de cada onda."],
+  tira:["Lámpara (eléctrico)","Tira COB 24 V 2700 K",2,"Una por onda, unos 1,28 m cada una, conectadas en paralelo."],
+  carcasa:["Caja del techo (PETG negro)","Tramo de carcasa",5,"Cinco tramos de 250 mm, con ranuras para las cuerdas y rejillas del driver."],
+  sop_rod:["Caja del techo (PETG negro)","Soporte con rodamiento 608",4,"Atornillado al techo; sujeta la varilla."],
+  sop_motor:["Caja del techo (PETG negro)","Soporte del motor",1,"Extremo izquierdo, con bandeja para el N20."],
+  sop_anillo:["Caja del techo (PETG negro)","Soporte del anillo rozante",1,"Extremo derecho."],
+  tapa_caja:["Caja del techo (PETG negro)","Tapa de extremo de la caja",2,"Se pega por fuera de los soportes de los extremos."],
+  tambor:["Caja del techo (PETG negro)","Tambor de cuerda",5,"Ranura helicoidal: la cuerda se enrolla en una sola capa."],
+  tambor_cable:["Caja del techo (PETG negro)","Tambor del cable 24 V",1,"Enrolla el cable de la lámpara a la vez que las cuerdas."],
+  varilla:["Mecánica (compra)","Varilla de acero Ø8",1,"1,13 m sobre 4 rodamientos 608ZZ."],
+  cuerda:["Mecánica (compra)","Cuerda Dyneema",5,"Una por cuelgue; no lleva corriente."],
+  cable:["Mecánica (compra)","Cable 2 × 0,5 silicona",1,"Lleva los 24 V a la lámpara."],
+  anillo:["Mecánica (compra)","Anillo rozante 2 vías",1,"Pasa los 24 V al tambor que gira."],
+  motor:["Electrónica (compra)","Motor N20 sin fin + encoder",1,"Frena solo: si se va la luz, la lámpara se queda quieta."],
+  driver:["Electrónica (compra)","Driver LPF-60D-24",1,"Atornillado al techo, en el hueco ventilado. Recibe el retorno de S1 y el 1-10 V de D1."],
+  caja230:["Electrónica (compra)","Caja 230 V: fuente IRM-20-12 y Wago",1,"Caja impresa cerrada; la fuente de 12 V va a fase fija."],
+  esp:["Electrónica (compra)","ESP32 + DRV8871 + reductor 5 V",1,"Sobre la placa_electronica. Lee el pulsador, el encoder y el final de carrera."],
+  pared:["Pared","Placa de mecanismos S2 · S3 · S1 · D1 · P1",1,"Interruptores, regulador 1-10 V y pulsador de persiana."]
+};
+const parts = $("parts"), groups = {};
+Object.entries(CAT).forEach(([k,[g,n,c]]) => (groups[g] ??= []).push(`<li><button data-part="${k}" aria-pressed="false"><span>${n}</span><span>× ${c}</span></button></li>`));
+parts.innerHTML = Object.entries(groups).map(([g,l]) => `<div><h3>${g}</h3><ul>${l.join("")}</ul></div>`).join("");
+
+if (!window.THREE || !THREE.OrbitControls) { $("loading").textContent = "No se ha podido cargar la librería 3D."; }
+else {
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+stage.prepend(renderer.domElement); $("loading").remove();
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e0b09);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 40);
+camera.position.set(1.9, 1.75, 2.3);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.55, 0); controls.enableDamping = true; controls.maxDistance = 7; controls.minDistance = 0.15;
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.6, metalness:0}, o));
+const mat = {
+  petg:M(0x1c1b1d,{roughness:.5}), diff:M(0xf3eee4,{emissive:0xffcf8a,emissiveIntensity:0,roughness:.4,side:THREE.DoubleSide}),
+  steel:M(0xbfc4ca,{metalness:.85,roughness:.3}), wall:M(0xe6dfd5), floor:M(0x6e5a48,{roughness:.8}), wood:M(0x8b6a4b,{roughness:.55}),
+  driver:M(0xd9dbdd,{roughness:.35}), pcb:M(0x1e4f8a,{roughness:.5}), motor:M(0xc9a85a,{metalness:.7,roughness:.35}), cord:M(0xf2f2f2,{roughness:.9}),
+  cable:M(0x101010,{roughness:.7}), white:M(0xf6f4f0,{roughness:.4}), led:M(0xfff1dc,{emissive:0xffc070,emissiveIntensity:0}),
+  hi:M(0xffb85c,{emissive:0xff9a2a,emissiveIntensity:.9,side:THREE.DoubleSide})
+};
+mat.petgD = mat.petg.clone(); mat.petgD.side = THREE.DoubleSide;
+const pickables = [];
+function add(mesh, part, parent = scene, ex = [0,0,0]) {
+  mesh.userData.part = part; mesh.userData.mat = mesh.material; mesh.userData.ex = ex; mesh.userData.base = mesh.position.clone();
+  parent.add(mesh); if (part) pickables.push(mesh); return mesh;
+}
+const boxM = (w,h,d,m,x,y,z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); return o; };
+const cylX = (r,l,m,x,y,z,seg=32) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,seg), m); o.rotation.z = Math.PI/2; o.position.set(x,y,z); return o; };
+
+// ---------- habitación ----------
+scene.add(new THREE.HemisphereLight(0xffe8d0, 0x2a2018, 0.26));
+const amb = new THREE.AmbientLight(0xffffff, 0.07); scene.add(amb);
+const CEIL = 2.5, TABLE = 0.75;
+const plane = (w,h,m) => new THREE.Mesh(new THREE.PlaneGeometry(w,h), m);
+const floor = plane(6,4.4,mat.floor); floor.rotation.x = -Math.PI/2; floor.position.set(0,0,0.4); scene.add(floor);
+const back = plane(6,CEIL,mat.wall); back.position.set(0,CEIL/2,-1.8); scene.add(back);
+const left = plane(4.4,CEIL,mat.wall); left.rotation.y = Math.PI/2; left.position.set(-3,CEIL/2,0.4); scene.add(left);
+const ceil = plane(6,4.4,mat.wall); ceil.rotation.x = Math.PI/2; ceil.position.set(0,CEIL,0.4); scene.add(ceil);
+const tbl = new THREE.Group(); scene.add(tbl);
+add(boxM(1.8,0.04,0.9,mat.wood,0,TABLE-0.02,0), null, tbl);
+[[-.8,-.36],[.8,-.36],[-.8,.36],[.8,.36]].forEach(([x,z]) => tbl.add(boxM(0.06,TABLE-0.04,0.06,mat.wood,x,(TABLE-0.04)/2,z)));
+// sofá y su lámpara
+scene.add(boxM(0.85,0.42,2.0,M(0x4a5560,{roughness:.9}),-2.45,0.21,0.9));
+scene.add(boxM(0.18,0.45,2.0,M(0x4a5560,{roughness:.9}),-2.86,0.62,0.9));
+const sofaGlobe = new THREE.Mesh(new THREE.SphereGeometry(0.16,32,16), mat.led.clone()); sofaGlobe.position.set(-2.2,2.0,0.9); scene.add(sofaGlobe);
+{ const c = new THREE.Mesh(new THREE.CylinderGeometry(0.003,0.003,0.34,8), mat.cable); c.position.set(-2.2,2.33,0.9); scene.add(c); }
+const sofaLight = new THREE.PointLight(0xffd2a0,0,5,2); sofaLight.position.copy(sofaGlobe.position); scene.add(sofaLight);
+// LED perimetral
+const perimMat = mat.led.clone();
+scene.add(boxM(6,0.012,0.02,perimMat,0,CEIL-0.03,-1.78)); const pl = boxM(0.02,0.012,4.4,perimMat,-2.98,CEIL-0.03,0.4); scene.add(pl);
+const perimLights = [[-1.5,-1.6],[1.5,-1.6],[-2.8,0.6]].map(([x,z]) => { const l = new THREE.PointLight(0xffc887,0,4,2); l.position.set(x,CEIL-0.1,z); scene.add(l); return l; });
+
+// ---------- placa de pared (3D) ----------
+const wallG = new THREE.Group(); wallG.position.set(-1.4,1.15,-1.795); scene.add(wallG);
+add(boxM(0.46,0.11,0.01,mat.white,0,0,0), "pared", wallG);
+const wallLeds = {}, ctl3 = [];
+["S2","S3","S1","D1","P1"].forEach((c,i) => {
+  const x = -0.18 + i*0.09;
+  if (c === "D1") { const k = add(new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.03,0.02,32), mat.white.clone()), "pared", wallG); k.rotation.x = Math.PI/2; k.position.set(x,0,0.012); k.userData.ctrl = "D1"; wallLeds.knob = k;
+    const ind = boxM(0.004,0.02,0.004,M(0x7a6e61),0,0.012,0.012); k.add(ind); k.rotation.order = "ZXY"; }
+  else if (c === "P1") { [1,-1].forEach(s => { const b = add(boxM(0.07,0.04,0.012,mat.white.clone(),x,s*0.023,0.008), "pared", wallG); b.userData.ctrl = s > 0 ? "UP" : "DN";
+      const a = new THREE.Mesh(new THREE.ConeGeometry(0.008,0.012,3), M(0x6b6157)); a.position.set(0,0,0.007); a.rotation.z = s > 0 ? 0 : Math.PI; b.add(a); }); }
+  else { const b = add(boxM(0.075,0.085,0.012,mat.white.clone(),x,0,0.008), "pared", wallG); b.userData.ctrl = c;
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.004,12,8), mat.led.clone()); l.position.set(0.026,0.03,0.007); b.add(l); wallLeds[c] = l; }
+});
+
+// ---------- caja del techo ----------
+const X = mm => mm/1000 - 0.6;             // eje x de la lámpara (0 mm = inicio)
+const BZ = -0.009, AXY = CEIL - 0.025, AXZ = BZ + 0.020;
+const boxG = new THREE.Group(); scene.add(boxG);
+const carc = [], carcMat = mat.petgD.clone(); carcMat.transparent = true;
+for (let i = 0; i < 5; i++) {
+  const g = new THREE.Group(), x0 = X(i*250), cx = x0 + 0.125;
+  [[0.25,0.0024,0.0848,cx,CEIL-0.0512,BZ],[0.25,0.0524,0.0024,cx,CEIL-0.0262,BZ-0.0412],[0.25,0.0524,0.0024,cx,CEIL-0.0262,BZ+0.0412]]
+    .forEach(a => { const m = add(boxM(...a.slice(0,3),carcMat,...a.slice(3)), "carcasa", g, [0,-0.12,0.1]); carc.push(m); });
+  boxG.add(g);
+}
+[0,250,500,750,1000,1250].forEach((mm,i) => {
+  const part = i === 0 ? "sop_motor" : i === 5 ? "sop_anillo" : "sop_rod";
+  add(boxM(0.02,0.008,0.0796,mat.petg,X(mm),CEIL-0.004,BZ), part, boxG);
+  add(boxM(0.02,0.034,0.034,mat.petg,X(mm),CEIL-0.025,AXZ), part, boxG);
+  if (part === "sop_rod") add(cylX(0.0111,0.0072,mat.steel,X(mm)+0.006,AXY,AXZ), part, boxG);
+});
+[-14,1264].forEach(mm => add(boxM(0.003,0.0524,0.0848,mat.petg,X(mm),CEIL-0.0262,BZ), "tapa_caja", boxG, [mm < 0 ? -0.08 : 0.08,0,0]));
+add(cylX(0.004,1.125,mat.steel,X(632),AXY,AXZ), "varilla", boxG);
+const CORDS = [120,360,600,840,1080], drums = [], wraps = [];
+CORDS.forEach(mm => {
+  const d = new THREE.Group(); d.position.set(X(mm),AXY,AXZ); boxG.add(d);
+  const core = add(cylX(0.010,0.044,mat.petg,0,0,0), "tambor", d);
+  [-1,1].forEach(s => { const f = add(new THREE.Mesh(new THREE.CylinderGeometry(s<0?0.016:0.010,s<0?0.010:0.016,0.006,32), mat.petg), "tambor", d); f.rotation.z = Math.PI/2; f.position.x = s*0.025; });
+  const mark = boxM(0.04,0.003,0.002,M(0xff9a2a),0,0.0105,0); d.add(mark);
+  const w = add(cylX(0.0112,1,mat.cord,0,0,0), "cuerda", d); w.userData.left = -0.022; w.userData.dyn = true; wraps.push(w); drums.push(d);
+});
+const cdrum = new THREE.Group(); cdrum.position.set(X(1150),AXY,AXZ); boxG.add(cdrum);
+add(cylX(0.015,0.08,mat.petg,0,0,0), "tambor_cable", cdrum);
+[-1,1].forEach(s => add(cylX(0.022,0.004,mat.petg,s*0.042,0,0), "tambor_cable", cdrum));
+cdrum.add(boxM(0.07,0.003,0.002,M(0xff9a2a),0,0.0155,0));
+const cwrap = add(cylX(0.0175,1,mat.cable,0,0,0), "cable", cdrum); cwrap.userData.dyn = true;
+add(cylX(0.00625,0.03,mat.motor,X(1222),AXY,AXZ), "anillo", boxG);
+add(boxM(0.03,0.012,0.012,mat.motor,X(35),AXY,AXZ), "motor", boxG);
+add(cylX(0.006,0.025,mat.steel,X(62),AXY,AXZ), "motor", boxG);
+add(boxM(0.163,0.032,0.043,mat.driver,X(621),CEIL-0.016,BZ-0.018), "driver", boxG, [0,-0.06,0]);
+add(boxM(0.134,0.032,0.042,mat.petg,X(837),CEIL-0.016,BZ-0.019), "caja230", boxG, [0,-0.06,0]);
+add(boxM(0.11,0.003,0.034,M(0x2a2a2a),X(160),CEIL-0.0015,BZ-0.022), "esp", boxG, [0,-0.05,0]);
+add(boxM(0.052,0.004,0.026,mat.pcb,X(140),CEIL-0.005,BZ-0.022), "esp", boxG, [0,-0.05,0]);
+add(boxM(0.025,0.004,0.02,M(0x7a1f2a),X(190),CEIL-0.005,BZ-0.022), "esp", boxG, [0,-0.05,0]);
+
+// ---------- lámpara (barrido de perfiles reales) ----------
+const A = 20, K = 2*Math.PI/240;
+function sweep(prof, x0, len, s, zoff) {
+  const n = Math.max(6, Math.round(len/5)), pos = [], idx = [], rings = [];
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + len*i/n, y = s*A*Math.sin(K*x), dy = s*A*K*Math.cos(K*x), nl = Math.hypot(1,dy);
+    rings.push(prof.map(([d,v]) => [X(x + v*(-dy/nl)), (y + v/nl)/1000, (d + zoff)/1000]));
+  }
+  const m = prof.length;
+  for (let j = 0; j < m; j++) { const j2 = (j+1)%m, b = pos.length/3;
+    for (let i = 0; i <= n; i++) pos.push(...rings[i][j], ...rings[i][j2]);
+    for (let i = 0; i < n; i++) { const a = b + 2*i; idx.push(a,a+2,a+1, a+1,a+2,a+3); } }
+  const tri = THREE.ShapeUtils.triangulateShape(prof.map(p => new THREE.Vector2(p[0],p[1])), []);
+  [0,n].forEach(r => { const b = pos.length/3; rings[r].forEach(p => pos.push(...p)); tri.forEach(t => idx.push(b+t[0],b+t[1],b+t[2])); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const half = s => [[0,7],[-9,7],[-10,6],[-10,-12],[-7.6,-12],[-7.6,0],[0,0]].map(([d,v]) => [s*d,v]);
+const R = (7.6**2 + 9)/6, arc = d => -12.4 + R - Math.sqrt(R*R - d*d);
+const ds = Array.from({length:15}, (_,i) => -7.6 + i*15.2/14);
+const lid = [[-8.4,-9.4], ...ds.map(d => [d,arc(d)]), [8.4,-9.4], [8.4,-10.6], ...ds.slice().reverse().map(d => [d,arc(d)-1.2]), [-8.4,-10.6]];
+const tiraProf = [[-5,-0.2],[5,-0.2],[5,-1.6],[-5,-1.6]];
+function wave() {
+  const g = new THREE.Group();
+  for (let k = 0; k < 5; k++) {
+    add(new THREE.Mesh(sweep(half(1),k*240,240,1,0), mat.petgD), "base_tramo", g, [0,0,-0.035]).userData.cx = X(k*240+120);
+    add(new THREE.Mesh(sweep(lid,k*240,240,1,0), mat.diff), "difusor", g, [0,-0.05,0]).userData.cx = X(k*240+120);
+  }
+  [[0,120],[120,240],[360,240],[600,240],[840,240],[1080,120]].forEach(([x0,l]) =>
+    add(new THREE.Mesh(sweep(half(-1),x0,l,1,0), mat.petgD), l < 200 ? "base_medio" : "base_tramo", g, [0,0,0.035]).userData.cx = X(x0 + l/2));
+  add(new THREE.Mesh(sweep(tiraProf,0,1200,1,0), mat.led), "tira", g, [0,-0.025,0]).userData.cx = 0;
+  [0,1200].forEach(mm => { const c = add(boxM(0.0025,0.0206,0.02,mat.petg,X(mm) + (mm ? 0.001 : -0.001),-0.0025,0), "tapa_lamp", g, [mm ? 0.05 : -0.05,0,0]); c.rotation.z = Math.atan(A*K); });
+  return g;
+}
+const lamp = new THREE.Group(); scene.add(lamp);
+const w1 = wave(); w1.position.z = -0.018; lamp.add(w1);
+const w2 = wave(); w2.rotation.y = Math.PI; w2.position.z = 0.018; lamp.add(w2);
+w2.traverse(o => { if (o.userData.ex) o.userData.ex = [-o.userData.ex[0], o.userData.ex[1], -o.userData.ex[2]]; });
+for (let k = 1; k <= 9; k++) { const mm = k*120, hang = k % 2 === 1;
+  add(boxM(0.008,0.010,0.016,mat.petg,X(mm),-0.003,0), hang ? "cuelgue" : "separador", lamp, [0,0.04,0]); }
+const lampLights = [-0.4,0,0.4].map(x => { const l = new THREE.PointLight(0xffc98a,0,3.2,2); l.position.set(x,-0.06,0); lamp.add(l); return l; });
+// cuerdas y cable
+const cordMeshes = CORDS.map(() => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.001,0.001,1,6), mat.cord), "cuerda"); c.userData.dyn = true; return c; });
+const cableMesh = add(new THREE.Mesh(new THREE.CylinderGeometry(0.0022,0.0022,1,8), mat.cable), "cable"); cableMesh.userData.dyn = true;
+const up = new THREE.Vector3(0,1,0);
+function stretch(mesh, a, b) { const d = new THREE.Vector3().subVectors(b,a), L = d.length(); mesh.position.copy(a).addScaledVector(d,0.5); mesh.scale.set(1,L,1); mesh.quaternion.setFromUnitVectors(up, d.normalize()); }
+
+// ---------- estado y animación ----------
+const YMIN = TABLE + 0.70 + 0.0336, YMAX = CEIL - 0.0524 - 0.02 - 0.027, SPEED = 0.07;
+const st = { y:YMIN, dir:0, auto:false, s1:true, s2:false, s3:false, dim:80, explode:0, exT:0, inside:false };
+const DRUM_C = Math.PI*0.021, CDRUM_C = Math.PI*0.035;
+function update(dt) {
+  if (st.dir) { st.y += st.dir*SPEED*dt; if (st.y >= YMAX) { st.y = YMAX; st.dir = 0; st.auto = false; } if (st.y <= YMIN) { st.y = YMIN; st.dir = 0; } }
+  st.explode += (st.exT - st.explode)*Math.min(1, dt*4);
+  lamp.position.y = st.y;
+  const wound = st.y - YMIN, turns = wound/DRUM_C;
+  drums.forEach(d => d.rotation.x = -turns*2*Math.PI);
+  wraps.forEach(w => { const len = Math.max(0.0005, turns*0.0025); w.scale.set(1,len,1); w.position.x = w.userData.left + len/2; });
+  cdrum.rotation.x = -(wound/CDRUM_C)*2*Math.PI;
+  const cl = Math.max(0.0005, wound/CDRUM_C*0.006); cwrap.scale.set(1,cl,1); cwrap.position.x = -0.038 + cl/2;
+  const e = st.explode, ly = lamp.position.y;
+  CORDS.forEach((mm,i) => stretch(cordMeshes[i], new THREE.Vector3(X(mm), AXY - 0.011, 0), new THREE.Vector3(X(mm) + X(mm)*0.15*e, ly + 0.002 + 0.04*e, 0)));
+  stretch(cableMesh, new THREE.Vector3(X(1150), AXY - 0.017, BZ + 0.0025), new THREE.Vector3(X(1080) + X(1080)*0.15*e, ly + 0.002 + 0.04*e, 0.004));
+  pickables.forEach(o => { if (o.userData.dyn || o.parent === wallG) return;
+    const [a,b,c] = o.userData.ex, bp = o.userData.base, inLamp = o.parent === w1 || o.parent === w2 || o.parent === lamp;
+    const spread = inLamp ? (o.userData.cx ?? bp.x)*0.15 : 0;
+    o.position.set(bp.x + (a + spread)*e, bp.y + b*e, bp.z + c*e); });
+  carcMat.opacity = st.inside || e > 0.05 ? 0.18 : 1; carcMat.depthWrite = carcMat.opacity === 1;
+  const on = st.s1 ? st.dim/100 : 0;
+  mat.diff.emissiveIntensity = on*2.2; mat.led.emissiveIntensity = on*2;
+  lampLights.forEach(l => l.intensity = on*2.2);
+  sofaGlobe.material.emissiveIntensity = st.s2 ? 1.6 : 0; sofaLight.intensity = st.s2 ? 1.4 : 0;
+  perimMat.emissiveIntensity = st.s3 ? 2.2 : 0; perimLights.forEach(l => l.intensity = st.s3 ? 0.7 : 0);
+  ["S1","S2","S3"].forEach(c => wallLeds[c].material.emissiveIntensity = st[c.toLowerCase()] ? 2 : 0);
+  wallLeds.knob.rotation.z = -((st.dim - 10)/90)*4.4 + 2.2;
+  // panel
+  const h = (st.y - 0.0336 - TABLE)*100;
+  $("hTxt").textContent = `${Math.round(h)} cm`;
+  $("gauge").style.width = `${((st.y - YMIN)/(YMAX - YMIN))*100}%`;
+  $("sMot").textContent = st.dir > 0 ? "subiendo" : st.dir < 0 ? "bajando" : "parado";
+  $("sFc").textContent = st.y >= YMAX - 1e-4 ? "pulsado (arriba del todo)" : "libre";
+  $("sRope").textContent = `${Math.round(wound*100)} cm`;
+  $("sTurns").textContent = turns.toFixed(1).replace(".", ",");
+  $("sLight").textContent = st.s1 ? `${st.dim} %` : "apagada";
+  $("bUp").classList.toggle("on", st.dir > 0); $("bDn").classList.toggle("on", st.dir < 0);
+  $("oUp").classList.toggle("on", st.dir > 0); $("oDn").classList.toggle("on", st.dir < 0);
+  $("oH").textContent = `${Math.round(h)} cm`; $("oS1").setAttribute("aria-pressed", st.s1);
+}
+
+// ---------- cámara ----------
+const CAMS = { general:[[1.9,1.75,2.3],[0,1.55,0]], lampara:[[0.9,1.35,1.25],[0,"L",0]], caja:[[0.55,2.1,0.65],[0.05,2.46,0]], pared:[[-1.3,1.25,-0.85],[-1.4,1.15,-1.8]] };
+let camGoal = null;
+document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-cam]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const [p,t] = CAMS[b.dataset.cam]; camGoal = { p:new THREE.Vector3(...p), t:new THREE.Vector3(t[0], t[1] === "L" ? st.y : t[1], t[2]) };
+  if (b.dataset.cam === "lampara") camGoal.p.y = st.y - 0.25;
+});
+controls.addEventListener("start", () => camGoal = null);
+
+// ---------- controles ----------
+const tog = (id,key) => $(id).onclick = () => { st[key] = !st[key]; $(id).setAttribute("aria-pressed", st[key]); };
+tog("bS1","s1"); tog("bS2","s2"); tog("bS3","s3");
+const setDim = v => { st.dim = +v; $("dim").value = v; $("oDim").value = v; $("dimV").textContent = `${v} %`; $("knobI").style.transform = `rotate(${((v-10)/90)*270 - 135}deg)`; };
+$("dim").oninput = e => setDim(e.target.value); setDim(80);
+// como una persiana: una pulsación arranca hasta el final; otra en la misma dirección para; la contraria invierte
+const press = d => { if (st.dir === d) st.dir = 0; else if (d > 0 ? st.y < YMAX : st.y > YMIN) st.dir = d; };
+const upPress = () => press(1), dnPress = () => press(-1);
+$("bUp").addEventListener("click", upPress);
+$("bDn").addEventListener("click", dnPress);
+
+
+// mandos grandes sobre la escena
+$("oUp").addEventListener("click", upPress);
+$("oDn").addEventListener("click", dnPress);
+$("oS1").onclick = () => $("bS1").click();
+$("oDim").oninput = e => setDim(e.target.value);
+$("tInside").onclick = e => { st.inside = !st.inside; e.currentTarget.setAttribute("aria-pressed", st.inside); };
+$("tExplode").onclick = e => { st.exT = st.exT ? 0 : 1; e.currentTarget.setAttribute("aria-pressed", !!st.exT); };
+
+// ---------- resaltado y selección ----------
+const tip = $("tip"); let hiPart = null;
+function highlight(part) {
+  hiPart = hiPart === part ? null : part;
+  pickables.forEach(o => o.material = o.userData.part === hiPart && hiPart !== "pared" ? mat.hi : o.userData.mat);
+  document.querySelectorAll("[data-part]").forEach(b => b.setAttribute("aria-pressed", b.dataset.part === hiPart));
+  if (!hiPart) { tip.style.display = "none"; return; }
+  const [g,n,c,d] = CAT[hiPart]; tip.style.display = "block";
+  tip.innerHTML = `<b>${n}</b> · × ${c}<br>${d}<br><span style="color:#b6a998">${g}</span>`;
+}
+parts.addEventListener("click", e => { const b = e.target.closest("[data-part]"); if (b) { highlight(b.dataset.part); stage.scrollIntoView({behavior:"smooth", block:"center"}); } });
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let downAt = null;
+function hit(e) { const r = renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1); ray.setFromCamera(ptr, camera); return ray.intersectObjects(pickables, false)[0]; }
+renderer.domElement.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+window.addEventListener("pointerup", e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6 || e.target !== renderer.domElement) { downAt = null; return; }
+  downAt = null; const h = hit(e); if (!h) return; const c = h.object.userData.ctrl;
+  if (c === "UP") upPress(); else if (c === "DN") dnPress(); else if (c === "D1") setDim(st.dim >= 100 ? 10 : Math.min(100, st.dim + 30));
+  else if (c) $("b" + c).click(); else highlight(h.object.userData.part);
+});
+
+// ---------- bucle ----------
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.05, (now - last)/1000); last = now;
+  update(dt);
+  if (camGoal) { camera.position.lerp(camGoal.p, Math.min(1, dt*3)); controls.target.lerp(camGoal.t, Math.min(1, dt*3)); if (camera.position.distanceTo(camGoal.p) < 0.005) camGoal = null; }
+  controls.update(); renderer.render(scene, camera);
+});
+}
+}
+</script>
+</body>
+</html>

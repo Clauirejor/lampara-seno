@@ -151,7 +151,7 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
 <section class="band" style="padding-top:0" id="descargas">
   <h2 style="font-size:22px;margin-bottom:14px">Cómo se hace</h2>
   <div class="dl">
-    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir (STL de las tres secciones)</li><li>Caja de motor corta (STL)</li><li>Esquema eléctrico: fija y motorizada (PDF)</li><li>Guía de montaje (PDF)</li><li>Lista de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
+    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir (STL de las tres secciones)</li><li>Caja de motor (STL)</li><li>Esquema eléctrico: fija y motorizada (PDF)</li><li>Guía de montaje (PDF)</li><li>Lista de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
     <div><h3>Descarga con contraseña</h3>
       <form class="lock" id="lock">
         <p>La maqueta es libre para verla. Lo necesario para construirla (piezas, esquema, guía y lista de la compra) va protegido: si la quieres hacer, pide la contraseña al autor.</p>
@@ -192,7 +192,7 @@ f.addEventListener("submit", async e => {
 
 <section class="band" style="padding-top:0">
   <h2 style="font-size:22px;margin-bottom:8px">Sobre la maqueta</h2>
-  <p style="margin:0;color:var(--mute);max-width:72ch">Trece barras de luz de 20 cm, colgadas de un portador a alturas que dibujan una onda, como gotas de lluvia detenidas. La sección de las barras puede ser hexagonal, redonda u ovalada: solo cambian el tubo y las tapas. Hay dos modelos: fija, colgada del florón a la altura que elijas al instalarla, o motorizada, con una caja de motor corta que la sube y la baja con un pulsador de persiana. Gira la escena con el dedo, cambia de modelo y de forma, y usa los mandos. Los colores y la luz son aproximados.</p>
+  <p style="margin:0;color:var(--mute);max-width:72ch">Trece barras de luz de 20 cm, colgadas de un portador a alturas que dibujan una onda, como gotas de lluvia detenidas. La sección de las barras puede ser hexagonal, redonda u ovalada: solo cambian el tubo y las tapas. Hay dos modelos: fija, colgada del florón a la altura que elijas al instalarla, o motorizada, con una caja de motor y solo 2 cables de acero que la suben y la bajan con un pulsador de persiana. Gira la escena con el dedo, cambia de modelo y de forma, y usa los mandos. Los colores y la luz son aproximados.</p>
 </section>
 
 <script src="../vendor/three.min.js"></script>
@@ -200,8 +200,8 @@ f.addEventListener("submit", async e => {
 <script>
 {
 const $ = id => document.getElementById(id);
-const LAMP = {"carrier": 1250.0, "pitch": 100.0, "bar": 200.0, "drops": [160.0, 209.0, 237.0, 234.0, 200.0, 150.0, 103.0, 81.0, 91.0, 129.0, 181.0, 223.0, 240.0], "depth": 463.0, "watts": 50};
-const CAT = {"portador": ["Portador (PETG negro)", "Portador de 1,25 m", 1, "5 canales + 5 tapas negras con los 13 pasos de los cordones."], "floron": ["Solo fija (PETG negro)", "Florón y placa de techo", 2, "El driver va dentro. De él bajan los 2 cables de acero del portador.", "fija"], "cuelgue": ["Cuelgue", "Cables del portador", 2, "Fija: cable de acero de 1,5 mm con tope regulable. Motorizada: cuerda Dyneema a los tambores."], "caja": ["Solo motorizada (PETG negro)", "Caja de motor corta (750 mm)", 1, "3 tramos de carcasa, 4 soportes y 2 tapas. La misma caja para Lluvia y Órbitas.", "motor"], "mecanica": ["Solo motorizada (compra e impresas)", "Varilla, tambores y rodamientos", 1, "Varilla Ø8 sobre 2 rodamientos 608, 2 tambores de cuerda y el del cable.", "motor"], "electronica": ["Solo motorizada (compra)", "Motor N20 + ESP32 + caja 230 V", 1, "Motor con sin fin y encoder, ESP32, DRV8871, fuente IRM-20-12 y anillo rozante.", "motor"], "driver": ["Eléctrico (compra)", "Driver LPF-90D-24", 1, "24 V, regulable 1-10 V. En el florón (fija) o en la caja (motorizada)."], "cable": ["Eléctrico (compra)", "Cable 2 × 0,5 silicona", 1, "Lleva los 24 V al portador."], "cuerda": ["Solo motorizada (compra)", "Cuerda Dyneema", 2, "Se enrolla en los tambores.", "motor"], "pared": ["Pared", "S1, D1 y P1", 1, "Interruptor, regulador 1-10 V y pulsador de persiana (este, solo en la motorizada)."], "tubo": ["Barras (PETG blanco)", "Tubo difusor", 13, "200 mm. Elige la sección: hexagonal, redonda u ovalada. Se imprime de pie, sin soportes."], "tapas": ["Barras (PETG negro)", "Tapas de la barra", 26, "Arriba (con el paso del cordón) y abajo; con la misma forma que el tubo."], "espina": ["Barras", "Espina con tira COB", 13, "Pletina de 195 × 14 mm con una tira COB de 24 V por cada cara."], "cordon": ["Barras (compra)", "Cordón 2 × 0,5 mm²", 13, "Sostiene la barra y le da corriente; largos distintos para hacer la onda."]};
+const LAMP = {"carrier": 1250.0, "pitch": 100.0, "bar": 200.0, "drops": [160.0, 209.0, 237.0, 234.0, 200.0, 150.0, 103.0, 81.0, 91.0, 129.0, 181.0, 223.0, 240.0], "depth": 476.0, "watts": 50, "box": {"key": "portador-1250", "name": "Lluvia y Gotas", "lifts": [-240.0, 240.0], "cable_in": 322.0, "start": -351.45662365267356, "end": 374.0, "brackets": [-351.45662365267356, -109.63774910178236, 132.18112544910883, 374.0], "rod": [-281.45662365267356, 339.47792115775474], "slip": [349.0, 379.0], "travel": 920.0, "turns": 12.3, "cord": {"core": 24.0, "width": 23, "pitch": 1.5, "helix": 18.5, "d": 23.8}, "cable": {"core": 23.7, "width": 65, "pitch": 5.0, "helix": 61.5, "d": 24.299999999999997}, "drums": [{"kind": "cuerda", "lift": -240.0, "body": [-260.5, -237.5], "ext": [-266.5, -222.5], "hub": 1, "exit_top": -240.0, "exit_bottom": -258.5}, {"kind": "cuerda", "lift": 240.0, "body": [219.5, 242.5], "ext": [204.5, 248.5], "hub": -1, "exit_top": 240.0, "exit_bottom": 221.5}, {"kind": "cable", "lift": 322.0, "body": [258.5, 323.5], "ext": [252.5, 338.5], "hub": 1, "exit_top": 322.0, "exit_bottom": 260.5}], "angle_max": {"acero": 1.1, "cable": 3.7}}, "lift": [-240.0, 240.0], "power_motor": 322.0};
+const CAT = {"portador": ["Portador (PETG negro)", "Portador de 1,25 m", 1, "5 canales + 5 tapas negras con los 13 pasos de los cordones."], "floron": ["Solo fija (PETG negro)", "Florón y placa de techo", 2, "El driver va dentro. De él bajan los 2 cables de acero en V y el de corriente, a plomo, hasta el centro del portador.", "fija"], "cuelgue": ["Cuelgue (compra)", "Cables de acero inox 7×19 de 1 mm", 2, "Solo dos. Fija: con tope regulable en el florón. Motorizada: se enrollan en sus tambores y, con la lámpara arriba, caen a plomo."], "caja": ["Solo motorizada (PETG negro)", "Caja de motor", 1, "Tramos de carcasa, soportes y tapas. Los soportes están donde no tocan a ningún tambor.", "motor"], "mecanica": ["Solo motorizada (compra e impresas)", "Varilla, tambores y rodamientos", 1, "Varilla Ø8, 2 tambores de acero de Ø24 y el del cable, con el mismo diámetro útil: todo se recoge al mismo ritmo.", "motor"], "electronica": ["Solo motorizada (compra)", "Motor N20 + ESP32 + caja 230 V", 1, "Motor con sin fin y encoder, ESP32, DRV8871, fuente IRM-20-12 y anillo rozante.", "motor"], "driver": ["Eléctrico (compra)", "Driver LPF-90D-24", 1, "24 V, regulable 1-10 V. En el florón (fija) o en la caja (motorizada)."], "cable": ["Eléctrico (compra)", "Cable 2 × 0,5 silicona", 1, "Lleva los 24 V al portador. En la motorizada se enrolla en su tambor: arriba cae a plomo y la inclinación nunca pasa de 3,6°."], "pared": ["Pared", "S1, D1 y P1", 1, "Interruptor, regulador 1-10 V y pulsador de persiana (este, solo en la motorizada)."], "tubo": ["Barras (PETG blanco)", "Tubo difusor", 13, "200 mm. Elige la sección: hexagonal, redonda u ovalada. Se imprime de pie, sin soportes."], "tapas": ["Barras (PETG negro)", "Tapas de la barra", 26, "Arriba (con el paso del cordón) y abajo; con la misma forma que el tubo."], "espina": ["Barras", "Espina con tira COB", 13, "Pletina de 195 × 14 mm con una tira COB de 24 V por cada cara."], "cordon": ["Barras (compra)", "Cordón 2 × 0,5 mm²", 13, "Sostiene la barra y le da corriente; largos distintos para hacer la onda."]};
 const st = { s1:true, dim:80, explode:0, exT:0, mode:"fija", shape:"hexagonal", fixH:70, y:0, dir:0, inside:false };
 const parts = $("parts");
 function renderParts() {
@@ -250,36 +250,65 @@ knob.add(boxM(0.004,0.02,0.004,M(0x7a6e61),0,0.012,0.012));
 [1,-1].forEach(s => { const b = add(boxM(0.07,0.04,0.012,mat.white.clone(),0.09,s*0.023,0.008), "pared", wallG); b.userData.ctrl = s > 0 ? "UP" : "DN";
   const a = new THREE.Mesh(new THREE.ConeGeometry(0.008,0.012,3), M(0x6b6157)); a.position.set(0,0,0.007); a.rotation.z = s > 0 ? 0 : Math.PI; b.add(a); });
 
-// ----- techo: florón (fija) y caja de motor corta (motorizada) -----
+// ----- techo: florón (fija) y caja de motor (motorizada) -----
 const fixG = new THREE.Group(), motG = new THREE.Group(); scene.add(fixG, motG);
 add(boxM(0.245,0.045,0.095,mat.petg,0,CEIL-0.0225,0), "floron", fixG);
-const BX = mm => mm/1000 - 0.375, BZ = -0.009, AXY = CEIL - 0.025, AXZ = BZ + 0.020;
-for (let i = 0; i < 3; i++) { const cx = BX(i*250 + 125);
-  [[0.25,0.0024,0.0848,cx,CEIL-0.0512,BZ],[0.25,0.0524,0.0024,cx,CEIL-0.0262,BZ-0.0412],[0.25,0.0524,0.0024,cx,CEIL-0.0262,BZ+0.0412]].forEach(a => add(boxM(...a.slice(0,3),carcMat,...a.slice(3)), "caja", motG)); }
-[0,250,500,750].forEach(mm => { add(boxM(0.02,0.008,0.0796,mat.petg,BX(mm),CEIL-0.004,BZ), "caja", motG); add(boxM(0.02,0.034,0.034,mat.petg,BX(mm),CEIL-0.025,AXZ), "caja", motG); });
-[-14,764].forEach(mm => add(boxM(0.003,0.0524,0.0848,mat.petg,BX(mm),CEIL-0.0262,BZ), "caja", motG));
-add(cylX(0.004,0.67,mat.steel,BX(404),AXY,AXZ), "mecanica", motG);
-const drums = [], wraps = [];
-[125,625].forEach(mm => { const d = new THREE.Group(); d.position.set(BX(mm),AXY,AXZ); motG.add(d);
-  add(cylX(0.010,0.044,mat.petg,0,0,0), "mecanica", d); [-1,1].forEach(s => add(cylX(0.016,0.006,mat.petg,s*0.025,0,0), "mecanica", d));
-  d.add(boxM(0.04,0.003,0.002,M(0xff9a2a),0,0.0105,0)); const w = add(cylX(0.0112,1,mat.cord,0,0,0), "cuerda", d); w.userData.dyn = true; wraps.push(w); drums.push(d); });
-const cdrum = new THREE.Group(); cdrum.position.set(BX(697),AXY,AXZ); motG.add(cdrum);
-add(cylX(0.015,0.08,mat.petg,0,0,0), "mecanica", cdrum); cdrum.add(boxM(0.07,0.003,0.002,M(0xff9a2a),0,0.0155,0));
-const cwrap = add(cylX(0.0175,1,mat.cable,0,0,0), "cable", cdrum); cwrap.userData.dyn = true;
-add(boxM(0.03,0.012,0.012,mat.motor,BX(35),AXY,AXZ), "electronica", motG);
-add(boxM(0.163,0.032,0.043,mat.driver,BX(372),CEIL-0.016,BZ-0.018), "driver", motG);
-add(boxM(0.134,0.032,0.042,mat.petg,BX(600),CEIL-0.016,BZ-0.019), "electronica", motG);
-add(boxM(0.052,0.004,0.026,mat.pcb,BX(170),CEIL-0.005,BZ-0.022), "electronica", motG);
 add(boxM(0.163,0.032,0.043,mat.driver,0,CEIL-0.016,0), "driver", fixG);
+
+function makeBox(B, X, G, P) {
+  P = Object.assign({caja:"caja", mec:"mecanica", ele:"electronica", drv:"driver", cuerda:"cuerda", cable:"cable"}, P || {});
+  const AXY = CEIL - 0.025, AXZ = 0.0125, H = 0.0524, W = 0.0848, y0 = CEIL - H/2;
+  for (let i = 0; i < B.brackets.length - 1; i++) {
+    const a = X(B.brackets[i]), b = X(B.brackets[i + 1]), L = b - a, cx = (a + b)/2;
+    add(boxM(L,0.0024,W,carcMat,cx,CEIL-H+0.0012,0), P.caja, G, [0,-0.12,0.1]);
+    [-1,1].forEach(s => add(boxM(L,H,0.0024,carcMat,cx,y0,s*(W/2-0.0012)), P.caja, G, [0,-0.12,0.1]));
+  }
+  B.brackets.forEach(mm => { add(boxM(0.02,0.008,W-0.005,mat.petg,X(mm),CEIL-0.004,0), P.caja, G); add(boxM(0.02,0.034,0.034,mat.petg,X(mm),CEIL-0.025,AXZ), P.caja, G); });
+  [B.start - 14, B.end + 14].forEach((mm, i) => add(boxM(0.003,H,W,mat.petg,X(mm),y0,0), P.caja, G, [i ? 0.08 : -0.08,0,0]));
+  add(cylX(0.004,X(B.rod[1]) - X(B.rod[0]),mat.steel,(X(B.rod[0]) + X(B.rod[1]))/2,AXY,AXZ), P.mec, G);
+  const drums = B.drums.map(d => {
+    const S = d.kind === "cable" ? B.cable : B.cord, w = (d.body[1] - d.body[0])/1000, r = S.core/2000;
+    const g = new THREE.Group(); g.position.set(X((d.body[0] + d.body[1])/2),AXY,AXZ); G.add(g);
+    add(cylX(r,w,mat.petg,0,0,0), P.mec, g);
+    [-1,1].forEach(s => add(cylX(r + 0.006,0.004,mat.petg,s*(w/2 + 0.002),0,0), P.mec, g));
+    add(cylX(0.008,0.009,mat.petg,d.hub*(w/2 + 0.0085),0,0), P.mec, g);
+    g.add(boxM(w*0.9,0.002,0.002,M(0xff9a2a),0,r + 0.0005,0));
+    const rw = d.kind === "cable" ? r + 0.0003 : r + 0.0002;
+    const wrap = add(cylX(rw,1,d.kind === "cable" ? mat.cable : mat.steel,0,0,0), d.kind === "cable" ? P.cable : P.cuerda, g); wrap.userData.dyn = true;
+    return Object.assign({g, wrap, S, x0:(d.body[0] + d.body[1])/2, rDrop: r + (d.kind === "cable" ? 0.0023 : 0.0005)}, d);
+  });
+  add(boxM(0.03,0.012,0.012,mat.motor,X(B.start + 35),AXY,AXZ), P.ele, G);
+  add(cylX(0.006,0.025,mat.steel,X(B.start + 62),AXY,AXZ), P.ele, G);
+  add(cylX(0.00625,0.03,mat.motor,X((B.slip[0] + B.slip[1])/2),AXY,AXZ), P.ele, G);
+  add(cylX(0.0055,(B.slip[0] - B.rod[1])/1000,M(0x9a8f80,{roughness:.6}),X((B.slip[0] + B.rod[1])/2),AXY,AXZ), P.ele, G);
+  const span = B.end - B.start, xm = B.start + span*0.5;
+  add(boxM(0.163,0.043,0.032,mat.driver,X(xm),CEIL-0.024,-0.024), P.drv, G, [0,-0.06,0]);
+  add(boxM(0.11,0.034,0.003,mat.pcb,X(B.start + 110),CEIL-0.022,-0.0395), P.ele, G, [0,-0.05,0]);
+  add(boxM(Math.min(0.158, span/1000*0.25),0.042,0.032,mat.petg,X(B.start + span*0.82),CEIL-0.024,-0.024), P.ele, G, [0,-0.06,0]);
+  return {
+    drums,
+    // lag = metros que faltan para estar arriba del todo; devuelve el punto de salida de cada cable
+    update(lag) {
+      return drums.map(d => {
+        const C = Math.PI*d.S.d/1000, lagT = Math.max(0, lag)/C, pitch = d.S.pitch/1000, helix = d.S.helix/1000;
+        d.g.rotation.x = lagT*2*Math.PI;
+        const l = Math.max(0.0005, helix - lagT*pitch);
+        d.wrap.scale.set(1,l,1); d.wrap.position.x = X(d.exit_top) - helix - d.g.position.x + l/2;
+        return new THREE.Vector3(X(d.exit_top) - Math.min(helix, lagT*pitch), AXY, 0);
+      });
+    }
+  };
+}
+const BOX = makeBox(LAMP.box, mm => mm/1000, motG);
 
 // ----- portador y lámpara -----
 const lamp = new THREE.Group(); scene.add(lamp);
 const CL = LAMP.carrier/1000;
-add(boxM(CL,0.017,0.02,mat.petg,0,-0.0035,0), "portador", lamp, [0,0.04,0]);
+add(boxM(CL,0.030,0.02,mat.petg,0,-0.010,0), "portador", lamp, [0,0.04,0]);
 
 const bars = [], SH = { hexagonal:[0.0231,6,1,1], redonda:[0.020,40,1,1], ovalada:[0.020,40,1.25,0.8] };
 LAMP.drops.forEach((d, i) => {
-  const x = (i - (LAMP.drops.length - 1)/2)*LAMP.pitch/1000, topY = -0.012 - d/1000, H = LAMP.bar/1000;
+  const x = (i - (LAMP.drops.length - 1)/2)*LAMP.pitch/1000, topY = -0.025 - d/1000, H = LAMP.bar/1000;
   const g = new THREE.Group(); g.position.set(x, topY - H/2, 0); lamp.add(g);
   const tube = add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,H,6), mat.diff), "tubo", g);
   const capT = add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.011,6), mat.petg), "tapas", g, [0,0.03,0]); capT.position.y = H/2 + 0.0055; capT.userData.base = capT.position.clone();
@@ -295,7 +324,7 @@ function setShape(s) {
 setShape(st.shape);
 function explodeExtra(e) {
   bars.forEach((b, i) => { b.g.position.y = b.topY - b.H/2 - 0.06*e*(i % 2 ? 1 : 0.4); b.g.position.x = b.x*(1 + 0.15*e);
-    const a = new THREE.Vector3(b.x*(1 + 0.15*e), -0.012, 0), z = new THREE.Vector3(b.g.position.x, b.g.position.y + b.H/2 + 0.011 + 0.03*e, 0);
+    const a = new THREE.Vector3(b.x*(1 + 0.15*e), -0.025, 0), z = new THREE.Vector3(b.g.position.x, b.g.position.y + b.H/2 + 0.011 + 0.03*e, 0);
     stretch(b.cord, a, z); });
 }
 
@@ -308,7 +337,7 @@ const lifts = [line(0.0009, mat.steel, "cuelgue"), line(0.0009, mat.steel, "cuel
 const power = line(0.002, mat.cable, "cable");
 
 // ----- alturas -----
-const YMAX = CEIL - 0.0524 - 0.035, YMIN = TABLE + 0.70 + DEPTH, SPEED = 0.07, DRUM_C = Math.PI*0.021, CDRUM_C = Math.PI*0.035;
+const YMAX = CEIL - 0.0524 - 0.035, YMIN = TABLE + 0.70 + DEPTH, SPEED = 0.07;
 const fixY = () => Math.min(YMAX, TABLE + st.fixH/100 + DEPTH);
 st.y = fixY();
 function update(dt) {
@@ -318,15 +347,13 @@ function update(dt) {
   lamp.position.y = st.y;
   pickables.forEach(o => { if (o.userData.dyn || o.parent === wallG || !o.userData.base) return; const [a,b,c] = o.userData.ex, bp = o.userData.base; o.position.set(bp.x + a*e, bp.y + b*e, bp.z + c*e); });
   explodeExtra(e);
-  const mot = st.mode === "motor", wound = Math.max(0, st.y - YMIN), turns = wound/DRUM_C;
+  const mot = st.mode === "motor";
   fixG.visible = !mot; motG.visible = mot;
-  drums.forEach(d => d.rotation.x = -turns*2*Math.PI);
-  wraps.forEach(w => { const l = Math.max(0.0005, turns*0.0025); w.scale.set(1,l,1); w.position.x = -0.022 + l/2; });
-  cdrum.rotation.x = -(wound/CDRUM_C)*2*Math.PI; const cl2 = Math.max(0.0005, wound/CDRUM_C*0.006); cwrap.scale.set(1,cl2,1); cwrap.position.x = -0.038 + cl2/2;
+  const ex = BOX.update(YMAX - st.y);
   carcMat.opacity = st.inside || e > 0.05 ? 0.18 : 1; carcMat.depthWrite = carcMat.opacity === 1;
   const top = st.y + 0.005 + 0.04*e;
-  [-1,1].forEach((s,i) => stretch(lifts[i], mot ? new THREE.Vector3(BX(s < 0 ? 125 : 625), AXY - 0.011, 0) : new THREE.Vector3(s*0.11, CEIL - 0.045, 0), new THREE.Vector3(s*0.25, top, 0)));
-  stretch(power, mot ? new THREE.Vector3(BX(697), AXY - 0.017, BZ + 0.0025) : new THREE.Vector3(0.004, CEIL - 0.045, 0), new THREE.Vector3(0.02, top, 0.004));
+  LAMP.lift.forEach((l,i) => stretch(lifts[i], mot ? ex[i] : new THREE.Vector3(Math.sign(l)*0.11, CEIL - 0.045, 0), new THREE.Vector3(l/1000*(1 + 0.15*e), top, 0)));
+  stretch(power, mot ? ex[2] : new THREE.Vector3(0.004, CEIL - 0.045, 0), new THREE.Vector3((mot ? LAMP.power_motor : 4)/1000*(1 + 0.15*e), top, 0));
   const on = st.s1 ? st.dim/100 : 0;
   mat.diff.emissiveIntensity = on*2.2; mat.led.emissiveIntensity = on*2; lights.forEach(l => l.intensity = on*1.3);
   s1led.material.emissiveIntensity = st.s1 ? 2 : 0; knob.rotation.z = -((st.dim - 10)/90)*4.4 + 2.2;

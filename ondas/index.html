@@ -47,6 +47,9 @@ header a{font-size:15px}
 .remote button{min-height:64px;border-radius:12px;border:1px solid #cfc8bd;background:linear-gradient(#fff,#ece7df);cursor:pointer;color:#3b332b;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
 .remote button i{width:10px;height:10px;border-radius:50%;background:#c9c1b5}.remote button[aria-pressed=true]{background:#ffe2b8;border-color:#e0a95a}.remote button[aria-pressed=true] i{background:#ff9a2a;box-shadow:0 0 8px #ff9a2a}
 .remote input{width:100%;accent-color:#c8862f}
+.remote [hidden],.plate [hidden],.tools [hidden]{display:none!important}
+.remote #oUp,.remote #oDn{font-size:22px}.remote #oUp.on,.remote #oDn.on{background:#ffe2b8;border-color:#e0a95a}
+.plate .p1{display:grid;gap:6px;width:100%}.plate .p1 button{min-height:40px;border-radius:8px;border:1px solid #cfc8bd;background:linear-gradient(#fff,#ece7df);cursor:pointer}.plate .p1 button.on{background:#ffe2b8}
 .remote small{font-size:12px;text-align:center;color:#6b6157}
 @media(max-width:600px){.stage{height:calc(100svh - 64px);min-height:460px;max-height:760px;margin:0 8px}.remote{left:8px;right:8px;bottom:8px;width:auto;padding:8px;gap:8px;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);align-items:center}.remote small{display:none}.remote button{min-height:52px}.remote .h b{font-size:18px}#tip{bottom:84px;max-width:calc(100% - 20px)}}
 </style>
@@ -60,10 +63,15 @@ header a{font-size:15px}
     <span class="sep"></span>
     <button data-mode="colgada" aria-pressed="true">Colgada</button>
     <button data-mode="techo" aria-pressed="false">Al techo</button>
+    <button data-mode="motor" aria-pressed="false">Motorizada</button>
+    <button id="tInside" aria-pressed="false" hidden>Por dentro</button>
     <button id="tExplode" aria-pressed="false">Despiece</button>
   </div>
   <div id="tip"></div>
   <div class="remote" role="group" aria-label="Mandos de pared">
+    <div class="h" id="oHbox" hidden>altura<b id="oH">70 cm</b></div>
+    <button id="oUp" aria-label="Subir lámpara" hidden>▲</button>
+    <button id="oDn" aria-label="Bajar lámpara" hidden>▼</button>
     <div class="h">luz<b id="oPct">80 %</b></div>
     <button id="oS1" aria-pressed="true"><i></i>Luz</button>
     <input id="oDim" type="range" min="10" max="100" value="80" aria-label="Intensidad">
@@ -97,8 +105,9 @@ header a{font-size:15px}
       <div class="plate" role="group" aria-label="Placa de mecanismos">
         <div class="mod"><button class="rock" id="bS1" aria-pressed="true" aria-label="Luz de la mesa"></button><small>S1 · mesa</small></div>
         <div class="mod"><div class="knob" aria-hidden="true"><i id="knobI"></i></div><input id="dim" type="range" min="10" max="100" value="80" aria-label="Intensidad"><small>D1 · <span id="dimV">80 %</span></small></div>
+        <div class="mod" id="mP1" hidden><div class="p1"><button id="bUp" aria-label="Subir lámpara">▲</button><button id="bDn" aria-label="Bajar lámpara">▼</button></div><small>P1 · sube / baja</small></div>
       </div>
-      <p class="note">Es el mismo circuito que la lámpara Seno: S1 enciende y D1 regula. Esta lámpara no sube ni baja. En el modelo colgado, la altura se fija al instalarla con los topes de los cables; en el modelo al techo, la marcan las columnas.</p>
+      <p class="note">Es el mismo circuito que la lámpara Seno: S1 enciende y D1 regula. La colgada y la de techo no suben ni bajan; la <b>motorizada</b> sube y baja con P1 como una persiana. En el modelo colgado, la altura se fija al instalarla con los topes de los cables; en el modelo al techo, la marcan las columnas.</p>
     </div>
     <div class="stat" aria-live="polite">
       <h2>Estado</h2>
@@ -108,6 +117,7 @@ header a{font-size:15px}
         <dt>Luz</dt><dd id="sLight">80 %</dd>
         <dt>Flujo aproximado</dt><dd id="sLm">5000 lm</dd>
         <dt>Modelo</dt><dd id="sMode">colgada</dd>
+        <dt>Motor</dt><dd id="sMot">no lleva</dd>
         <dt>Anillo pequeño sobre la mesa</dt><dd id="sH">70 cm</dd>
         <dt>Escalón entre anillos</dt><dd>6 cm</dd>
         <dt>Tira COB en total</dt><dd>6,3 m</dd>
@@ -145,7 +155,7 @@ header a{font-size:15px}
 <section class="band" style="padding-top:0" id="descargas">
   <h2 style="font-size:22px;margin-bottom:14px">Cómo se hace</h2>
   <div class="dl">
-    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir (23 STL, los dos modelos)</li><li>Esquema eléctrico (PDF e imagen)</li><li>Guía de montaje (PDF)</li><li>Lista de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
+    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir de los tres modelos: colgada, al techo y motorizada (STL)</li><li>Esquema eléctrico, con la página de la motorizada (PDF)</li><li>Guías de montaje (PDF)</li><li>Listas de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
     <div><h3>Descarga con contraseña</h3>
       <form class="lock" id="lock">
         <p>La maqueta es libre para verla. Lo necesario para construirla (piezas, esquema, guía y lista de la compra) va protegido: si la quieres hacer, pide la contraseña al autor.</p>
@@ -204,13 +214,18 @@ const CAT = {
   tapa_nodo:["Anillos (PETG negro)","Tapa del nodo",18,"Cierra el nodo por debajo; se pega."],
   union:["Anillos (PETG negro)","Placa de unión",52,"Va pegada por encima de cada junta, con dos tetones que entran en el canal."],
   tira:["Eléctrico (compra)","Tira COB 24 V 2700 K",3,"Una por anillo: 2,9 m, 2,1 m y 1,3 m, en tramos soldados en los nodos."],
-  floron:["Techo","Florón y placa de techo",2,"La placa se atornilla al techo y sujeta el driver; el florón la tapa."],
-  driver:["Eléctrico (compra)","Driver LPF-90D-24",1,"90 W, regulable 1-10 V. Va dentro del florón."],
-  cable:["Solo colgada (compra)","Cable de acero 1,5 mm",12,"Cuatro por anillo, de unos 1,0 m, con casquillo abajo y tope regulable arriba.","colgada"],
+  floron:["Colgada y al techo","Florón y placa de techo",2,"La placa se atornilla al techo y sujeta el driver; el florón la tapa. La motorizada no lo lleva."],
+  driver:["Eléctrico (compra)","Driver LPF-90D-24",1,"90 W, regulable 1-10 V. Dentro del florón o, en la motorizada, en la caja de motor."],
+  cable:["Colgada y motorizada (compra)","Cables de acero de los anillos",12,"Cuatro por anillo, con casquillo abajo. Colgada: del florón, con tope regulable. Motorizada: de la barra, unos 40 cm."],
+  barra:["Solo motorizada (PETG negro)","Barra de 60 cm (portador reforzado)",1,"30 mm de alto, con la tapa pegada y manguitos en las uniones. Cuelgan de ella los 12 cables de los anillos; dentro va el reparto de 24 V.","motor"],
+  acero:["Solo motorizada (compra)","Cables de acero inox 7×19 de 1 mm",2,"Solo dos, de la caja a la barra. Con la lámpara arriba caen a plomo; la inclinación nunca pasa de 1,1°.","motor"],
+  caja:["Solo motorizada (PETG negro)","Caja de motor (605 mm)",1,"La misma que Órbitas: 3 tramos, 4 soportes y 2 tapas.","motor"],
+  mecanica:["Solo motorizada (compra e impresas)","Varilla, tambores y rodamientos",1,"Varilla Ø8, 2 tambores de acero de Ø24 y el del cable, con el mismo diámetro útil.","motor"],
+  electronica:["Solo motorizada (compra)","Motor N20 + ESP32 + caja 230 V",1,"Motor con sin fin y encoder, ESP32, DRV8871, fuente IRM-20-12 y anillo rozante.","motor"],
   brazo:["Solo al techo (PETG negro)","Brazo de techo",8,"Cuatro brazos en diagonal desde el florón, cada uno de dos piezas (interior y exterior). Los cables de 24 V van por dentro.","techo"],
   columna:["Solo al techo (PETG negro)","Columna hueca",12,"Cuatro de cada largo: 3 cm (anillo A), 9 cm (B) y 15 cm (C). Tornillo M3 arriba y abajo; el cable va por dentro.","techo"],
-  cable24:["Eléctrico (compra)","Cable 2 × 0,5 silicona",3,"Uno por anillo, baja junto a un cable de acero."],
-  pared:["Pared","Interruptor S1 + regulador D1",1,"Los mismos mecanismos de la mesa."]
+  cable24:["Eléctrico (compra)","Cable 2 × 0,5 silicona",3,"Uno por anillo, baja junto a un cable de acero. En la motorizada, otro más va de la caja a la barra enrollado en su tambor: arriba cae a plomo."],
+  pared:["Pared","Interruptor S1 + regulador D1 (+ P1)",1,"Los mismos mecanismos de la mesa; la motorizada añade el pulsador de persiana P1."]
 };
 const parts = $("parts");
 function renderParts(mode) {
@@ -256,7 +271,64 @@ const knob = add(new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.03,0.02,32), 
 knob.add(boxM(0.004,0.02,0.004,M(0x7a6e61),0,0.012,0.012));
 // florón
 const FY = CEIL - 0.0225;
-add(boxM(0.245,0.045,0.095,mat.petg,0,FY,0), "floron", scene, [0,0.0,0]);
+const flo = add(boxM(0.245,0.045,0.095,mat.petg,0,FY,0), "floron", scene, [0,0.0,0]);
+// motorizada: caja de motor y barra
+const carcMat = mat.petg.clone(); carcMat.transparent = true;
+mat.motor = M(0xc9a85a,{metalness:.7,roughness:.35}); mat.pcb = M(0x1e4f8a);
+const cylX = (r,l,m,x,y,z,sg=32) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,sg), m); o.rotation.z = Math.PI/2; o.position.set(x,y,z); return o; };
+
+function makeBox(B, X, G, P) {
+  P = Object.assign({caja:"caja", mec:"mecanica", ele:"electronica", drv:"driver", cuerda:"cuelgue", cable:"cable"}, P || {});
+  const AXY = CEIL - 0.025, AXZ = 0.0125, H = 0.0524, W = 0.0848, y0 = CEIL - H/2;
+  for (let i = 0; i < B.brackets.length - 1; i++) {
+    const a = X(B.brackets[i]), b = X(B.brackets[i + 1]), L = b - a, cx = (a + b)/2;
+    add(boxM(L,0.0024,W,carcMat,cx,CEIL-H+0.0012,0), P.caja, G, [0,-0.12,0.1]);
+    [-1,1].forEach(s => add(boxM(L,H,0.0024,carcMat,cx,y0,s*(W/2-0.0012)), P.caja, G, [0,-0.12,0.1]));
+  }
+  B.brackets.forEach(mm => { add(boxM(0.02,0.008,W-0.005,mat.petg,X(mm),CEIL-0.004,0), P.caja, G); add(boxM(0.02,0.034,0.034,mat.petg,X(mm),CEIL-0.025,AXZ), P.caja, G); });
+  [B.start - 14, B.end + 14].forEach((mm, i) => add(boxM(0.003,H,W,mat.petg,X(mm),y0,0), P.caja, G, [i ? 0.08 : -0.08,0,0]));
+  add(cylX(0.004,X(B.rod[1]) - X(B.rod[0]),mat.steel,(X(B.rod[0]) + X(B.rod[1]))/2,AXY,AXZ), P.mec, G);
+  const drums = B.drums.map(d => {
+    const S = d.kind === "cable" ? B.cable : B.cord, w = (d.body[1] - d.body[0])/1000, r = S.core/2000;
+    const g = new THREE.Group(); g.position.set(X((d.body[0] + d.body[1])/2),AXY,AXZ); G.add(g);
+    add(cylX(r,w,mat.petg,0,0,0), P.mec, g);
+    [-1,1].forEach(s => add(cylX(r + 0.006,0.004,mat.petg,s*(w/2 + 0.002),0,0), P.mec, g));
+    add(cylX(0.008,0.009,mat.petg,d.hub*(w/2 + 0.0085),0,0), P.mec, g);
+    g.add(boxM(w*0.9,0.002,0.002,M(0xff9a2a),0,r + 0.0005,0));
+    const rw = d.kind === "cable" ? r + 0.0003 : r + 0.0002;
+    const wrap = add(cylX(rw,1,d.kind === "cable" ? mat.cable : mat.steel,0,0,0), d.kind === "cable" ? P.cable : P.cuerda, g); wrap.userData.dyn = true;
+    return Object.assign({g, wrap, S, x0:(d.body[0] + d.body[1])/2, rDrop: r + (d.kind === "cable" ? 0.0023 : 0.0005)}, d);
+  });
+  add(boxM(0.03,0.012,0.012,mat.motor,X(B.start + 35),AXY,AXZ), P.ele, G);
+  add(cylX(0.006,0.025,mat.steel,X(B.start + 62),AXY,AXZ), P.ele, G);
+  add(cylX(0.00625,0.03,mat.motor,X((B.slip[0] + B.slip[1])/2),AXY,AXZ), P.ele, G);
+  add(cylX(0.0055,(B.slip[0] - B.rod[1])/1000,M(0x9a8f80,{roughness:.6}),X((B.slip[0] + B.rod[1])/2),AXY,AXZ), P.ele, G);
+  const span = B.end - B.start, xm = B.start + span*0.5;
+  add(boxM(0.163,0.043,0.032,mat.driver,X(xm),CEIL-0.024,-0.024), P.drv, G, [0,-0.06,0]);
+  add(boxM(0.11,0.034,0.003,mat.pcb,X(B.start + 110),CEIL-0.022,-0.0395), P.ele, G, [0,-0.05,0]);
+  add(boxM(Math.min(0.158, span/1000*0.25),0.042,0.032,mat.petg,X(B.start + span*0.82),CEIL-0.024,-0.024), P.ele, G, [0,-0.06,0]);
+  return {
+    drums,
+    // lag = metros que faltan para estar arriba del todo; devuelve el punto de salida de cada cable
+    update(lag) {
+      return drums.map(d => {
+        const C = Math.PI*d.S.d/1000, lagT = Math.max(0, lag)/C, pitch = d.S.pitch/1000, helix = d.S.helix/1000;
+        d.g.rotation.x = lagT*2*Math.PI;
+        const l = Math.max(0.0005, helix - lagT*pitch);
+        d.wrap.scale.set(1,l,1); d.wrap.position.x = X(d.exit_top) - helix - d.g.position.x + l/2;
+        return new THREE.Vector3(X(d.exit_top) - Math.min(helix, lagT*pitch), AXY, 0);
+      });
+    }
+  };
+}
+
+const motG = new THREE.Group(); scene.add(motG); motG.visible = false;
+const BOX = makeBox({"key": "portador-600", "name": "\u00d3rbitas, \u00d3rbitas perfectas y Ondas", "lifts": [-180.0, 180.0], "cable_in": 262.0, "start": -291.45662365267356, "end": 314.0, "brackets": [-291.45662365267356, -89.63774910178236, 112.18112544910883, 314.0], "rod": [-221.45662365267356, 279.47792115775474], "slip": [289.0, 319.0], "travel": 920.0, "turns": 12.3, "cord": {"core": 24.0, "width": 23, "pitch": 1.5, "helix": 18.5, "d": 23.8}, "cable": {"core": 23.7, "width": 65, "pitch": 5.0, "helix": 61.5, "d": 24.299999999999997}, "drums": [{"kind": "cuerda", "lift": -180.0, "body": [-200.5, -177.5], "ext": [-206.5, -162.5], "hub": 1, "exit_top": -180.0, "exit_bottom": -198.5}, {"kind": "cuerda", "lift": 180.0, "body": [159.5, 182.5], "ext": [144.5, 188.5], "hub": -1, "exit_top": 180.0, "exit_bottom": 161.5}, {"kind": "cable", "lift": 262.0, "body": [198.5, 263.5], "ext": [192.5, 278.5], "hub": 1, "exit_top": 262.0, "exit_bottom": 200.5}], "angle_max": {"acero": 1.1, "cable": 3.7}}, mm => mm/1000, motG, {cuerda:"acero", cable:"cable24"});
+const OM = {"lift": [-180.0, 180.0], "power": 262.0, "drop0": 220.0, "step": 60.0, "factor": 0.5};
+const barG = new THREE.Group(); scene.add(barG); barG.visible = false;
+add(boxM(0.6,0.030,0.02,mat.petg,0,-0.010,0), "barra", barG, [0,0.04,0]);
+const liftM = OM.lift.map(() => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(0.0008,0.0008,1,6), mat.steel), "acero"); m.userData.dyn = true; return m; });
+const powM = add(new THREE.Mesh(new THREE.CylinderGeometry(0.002,0.002,1,8), mat.cable), "cable24"); powM.userData.dyn = true;
 // anillos
 const Y0 = TABLE + 0.70 + 0.012, STEP = 0.06, rings = [], ringLights = [];
 const lampG = new THREE.Group(); scene.add(lampG);
@@ -307,22 +379,32 @@ const cables = nodeTops.map(t => { const m = add(new THREE.Mesh(new THREE.Cylind
 const pw = [0,1,2].map(k => { const t = nodeTops.find(n => n.k === k && n.i === 2); const m = add(new THREE.Mesh(new THREE.CylinderGeometry(0.0018,0.0018,1,8), mat.cable), "cable24"); m.userData.dyn = true; return {m, t, k}; });
 
 // estado
-const st = { s1:true, dim:80, explode:0, exT:0, m:0, mT:0 };
+const st = { s1:true, dim:80, explode:0, exT:0, m:0, mT:0, mode:"colgada", y:0, dir:0, inside:false };
+const BAR_MIN = TABLE + 0.70 + 0.012 + (OM.drop0 + 2*OM.step)/1000 + 0.025, BAR_MAX = CEIL - 0.0524 - 0.035, SPEED = 0.07; st.y = BAR_MIN;
 const TECHO_Y = k => CEIL - 0.010 - COLS[k] - 0.005;
 function update(dt) {
   st.explode += (st.exT - st.explode)*Math.min(1, dt*4); const e = st.explode;
   st.m += (st.mT - st.m)*Math.min(1, dt*3); const m = st.m;
-  rings.forEach((g, k) => { const hang = Y0 + (2 - k)*STEP + (2 - k)*0.16*e, top = TECHO_Y(k) - k*0.12*e; g.position.y = hang + (top - hang)*m; });
-  cables.forEach(c => c.m.visible = m < 0.5); pw.forEach(p => p.m.visible = m < 0.5); techoG.visible = m > 0.5;
-  const yC = rings[2].position.y - 0.012 - TABLE; $("sH").textContent = `${Math.round(yC*100)} cm`;
+  const mot = st.mode === "motor";
+  if (mot && st.dir) { st.y += st.dir*SPEED*dt; if (st.y >= BAR_MAX) { st.y = BAR_MAX; st.dir = 0; } if (st.y <= BAR_MIN) { st.y = BAR_MIN; st.dir = 0; } }
+  rings.forEach((g, k) => { const hang = Y0 + (2 - k)*STEP + (2 - k)*0.16*e, top = TECHO_Y(k) - k*0.12*e; g.position.y = mot ? st.y - 0.025 - (OM.drop0 + k*OM.step)/1000 - k*0.12*e : hang + (top - hang)*m; });
+  cables.forEach(c => c.m.visible = m < 0.5 || mot); pw.forEach(p => p.m.visible = m < 0.5 || mot); techoG.visible = m > 0.5 && !mot;
+  motG.visible = mot; barG.visible = mot; flo.visible = !mot; liftM.forEach(l => l.visible = mot); powM.visible = mot;
+  barG.position.y = st.y + 0.04*e; carcMat.opacity = st.inside || e > 0.05 ? 0.18 : 1; carcMat.depthWrite = carcMat.opacity === 1;
+  if (mot) { const ex = BOX.update(BAR_MAX - st.y);
+    OM.lift.forEach((l, i) => stretch(liftM[i], ex[i], new THREE.Vector3(l/1000, st.y + 0.005 + 0.04*e, 0)));
+    stretch(powM, ex[2], new THREE.Vector3(OM.power/1000, st.y + 0.005 + 0.04*e, 0)); }
+  ["bUp","oUp"].forEach(id => $(id).classList.toggle("on", st.dir > 0)); ["bDn","oDn"].forEach(id => $(id).classList.toggle("on", st.dir < 0));
+  $("sMot").textContent = !mot ? "no lleva" : st.dir > 0 ? "subiendo" : st.dir < 0 ? "bajando" : "parado";
+  const yC = rings[2].position.y - 0.012 - TABLE; $("sH").textContent = `${Math.round(yC*100)} cm`; $("oH").textContent = `${Math.round(yC*100)} cm`;
   pickables.concat(lampG.children.flatMap(g => g.children)).forEach(o => {
     if (o.userData.dyn || !o.userData.base || o.parent === wallG) return;
     const [a,b,c] = o.userData.ex || [0,0,0], bp = o.userData.base; o.position.set(bp.x + a*e, bp.y + b*e, bp.z + c*e); });
   const v = new THREE.Vector3();
   cables.forEach(({m, t}) => { const nd = t.g.children.find(c => c.userData.group && Math.abs(c.userData.base.x - t.x) < 1e-6 && Math.abs(c.userData.base.z - t.z) < 1e-6);
-    nd.getWorldPosition(v); stretch(m, new THREE.Vector3(t.x*0.12, FY - 0.0225, t.z*0.12), v.clone().add(new THREE.Vector3(0,0.005,0))); });
+    nd.getWorldPosition(v); stretch(m, mot ? new THREE.Vector3(Math.sign(t.x)*RINGS[t.k].b/1000*OM.factor, barG.position.y - 0.025, 0) : new THREE.Vector3(t.x*0.12, FY - 0.0225, t.z*0.12), v.clone().add(new THREE.Vector3(0,0.005,0))); });
   pw.forEach(({m, t, k}) => { const nd = t.g.children.find(c => c.userData.group && Math.abs(c.userData.base.x - t.x) < 1e-6 && Math.abs(c.userData.base.z - t.z) < 1e-6);
-    nd.getWorldPosition(v); stretch(m, new THREE.Vector3(0.004, FY - 0.0225, (k - 1)*0.012), v.clone().add(new THREE.Vector3(-0.006,0.005,-0.004))); });
+    nd.getWorldPosition(v); stretch(m, mot ? new THREE.Vector3(-0.02*(k + 1), barG.position.y - 0.025, 0) : new THREE.Vector3(0.004, FY - 0.0225, (k - 1)*0.012), v.clone().add(new THREE.Vector3(-0.006,0.005,-0.004))); });
   const on = st.s1 ? st.dim/100 : 0;
   mat.diff.emissiveIntensity = on*2.2; mat.led.emissiveIntensity = on*2; ringLights.forEach(l => l.intensity = on*1.2);
   s1led.material.emissiveIntensity = st.s1 ? 2 : 0; knob.rotation.z = -((st.dim - 10)/90)*4.4 + 2.2;
@@ -333,20 +415,26 @@ function update(dt) {
 // cámara
 const CAMS = { general:[[1.9,1.85,2.3],[0,1.6,0]], abajo:[[0.25,1.05,0.55],[0,1.62,0]], lado:[[2.3,1.6,1.3],[0,1.62,0]], techo:[[0.35,2.2,0.45],[0,2.42,0]] };
 let camGoal = null;
+const CAMS_M = { general:[[1.9,1.55,2.3],[0,1.95,0]], abajo:[[0.25,1.05,0.55],[0,1.9,0]], lado:[[2.3,1.6,1.3],[0,1.95,0]], techo:[[0.45,2.15,0.6],[0.05,2.45,0]] };
 const CAMS_T = { general:[[1.9,1.4,2.3],[0,2.25,0]], abajo:[[0.35,1.3,0.7],[0,2.35,0]], lado:[[2.3,1.45,1.3],[0,2.25,0]], techo:CAMS.techo };
 let camKey = "general";
-const setCam = (k, now) => { camKey = k; const [p,t] = (st.mT ? CAMS_T : CAMS)[k]; camGoal = { p:new THREE.Vector3(...p), t:new THREE.Vector3(...t) }; if (now) { camera.position.copy(camGoal.p); controls.target.copy(camGoal.t); camGoal = null; } };
+const setCam = (k, now) => { camKey = k; const [p,t] = (st.mode === "motor" ? CAMS_M : st.mT ? CAMS_T : CAMS)[k]; camGoal = { p:new THREE.Vector3(...p), t:new THREE.Vector3(...t) }; if (now) { camera.position.copy(camGoal.p); controls.target.copy(camGoal.t); camGoal = null; } };
 setCam("general", true);
 document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-cam]").forEach(x => x.setAttribute("aria-pressed", x === b)); setCam(b.dataset.cam); });
 controls.addEventListener("start", () => camGoal = null);
 // mandos
 const setS1 = v => { st.s1 = v; ["bS1","oS1"].forEach(id => $(id).setAttribute("aria-pressed", v)); };
+const press = d => { if (st.mode !== "motor") return; if (st.dir === d) st.dir = 0; else if (d > 0 ? st.y < BAR_MAX : st.y > BAR_MIN) st.dir = d; };
+["bUp","oUp"].forEach(id => $(id).onclick = () => press(1)); ["bDn","oDn"].forEach(id => $(id).onclick = () => press(-1));
+$("tInside").onclick = e => { st.inside = !st.inside; e.currentTarget.setAttribute("aria-pressed", st.inside); };
 $("bS1").onclick = () => setS1(!st.s1); $("oS1").onclick = () => setS1(!st.s1);
 const setDim = v => { st.dim = +v; $("dim").value = v; $("oDim").value = v; $("dimV").textContent = `${v} %`; $("knobI").style.transform = `rotate(${((v-10)/90)*270 - 135}deg)`; };
 $("dim").oninput = e => setDim(e.target.value); $("oDim").oninput = e => setDim(e.target.value); setDim(80);
 document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  st.mT = b.dataset.mode === "techo" ? 1 : 0; $("sMode").textContent = b.dataset.mode === "techo" ? "al techo" : "colgada";
+  st.mode = b.dataset.mode; st.dir = 0; const mot = st.mode === "motor";
+  st.mT = st.mode === "techo" ? 1 : 0; $("sMode").textContent = { techo:"al techo", colgada:"colgada", motor:"motorizada" }[st.mode];
+  ["oUp","oDn","oHbox","tInside","mP1"].forEach(id => $(id).hidden = !mot);
   if (hiPart) highlight(hiPart); renderParts(b.dataset.mode); setCam(camKey);
 });
 $("tExplode").onclick = e => { st.exT = st.exT ? 0 : 1; e.currentTarget.setAttribute("aria-pressed", !!st.exT); };

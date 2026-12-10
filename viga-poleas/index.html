@@ -195,7 +195,7 @@ f.addEventListener("submit", async e => {
 
 <section class="band" style="padding-top:0">
   <h2 style="font-size:22px;margin-bottom:8px">Sobre la maqueta</h2>
-  <p style="margin:0;color:var(--mute);max-width:72ch">Una viga de madera vieja impresa en marrón, con herrajes de hierro en las puntas, colgada de dos cuerdas de yute con poleas y cuatro tulipas negras con bombillas de filamento. Está pensada para un techo inclinado 7°: los florones y la caja de motor llevan el ángulo del techo y la viga queda horizontal. Fija, con las cuerdas hasta el techo, o motorizada: los cables de acero bajan de la caja a las poleas y la lámpara sube y baja con un pulsador.</p>
+  <p style="margin:0;color:var(--mute);max-width:72ch">Una viga de madera vieja impresa en marrón, con herrajes de hierro en las puntas, colgada de dos cuerdas de yute con poleas y cuatro tulipas negras con bombillas de filamento. Está pensada para un techo que sube 7° a lo largo de la lámpara: los florones y la caja de motor llevan esa pendiente y la viga queda horizontal. Fija, con las cuerdas hasta el techo, o motorizada: los cables de acero bajan de la caja a las poleas y la lámpara sube y baja con un pulsador.</p>
 </section>
 
 <script src="../vendor/three.min.js"></script>
@@ -203,8 +203,8 @@ f.addEventListener("submit", async e => {
 <script>
 {
 const $ = id => document.getElementById(id);
-const LAMP = {"carrier": 0, "depth": 140, "watts": 24, "slope": 7, "liftTop": 410, "powerTop": 120, "power_fixed": 402.0, "rope": true, "shades": [-525.0, -175.0, 175.0, 525.0], "anchors": [{"x": -380.0, "w": 110, "h": 28, "round": true}, {"x": 380.0, "w": 110, "h": 28, "round": true}], "box": {"key": "viga-poleas", "name": "Viga de poleas", "slope": 7.0, "wedge": [3.0, 13.4], "cable_txt": "manguera de silicona 3 \u00d7 0,5 mm\u00b2 (230 V)", "lifts": [-380.0, 380.0], "cable_in": 510.0, "start": -491.45662365267356, "end": 562.0, "brackets": [-491.45662365267356, -280.76529892213887, -70.07397419160418, 140.6173505389305, 332.3086752694652, 562.0], "rod": [-421.45662365267356, 527.1735053893057], "slip": [537.0, 567.0], "travel": 920.0, "turns": 12.3, "cord": {"core": 24.0, "width": 23, "pitch": 1.5, "helix": 18.5, "d": 23.8}, "cable": {"core": 22.9, "width": 77, "pitch": 6.0, "helix": 73.8, "d": 24.299999999999997}, "drums": [{"kind": "cuerda", "lift": -380.0, "body": [-400.5, -377.5], "ext": [-406.5, -362.5], "hub": 1, "exit_top": -380.0, "exit_bottom": -398.5}, {"kind": "cuerda", "lift": 380.0, "body": [359.5, 382.5], "ext": [344.5, 388.5], "hub": -1, "exit_top": 380.0, "exit_bottom": 361.5}, {"kind": "cable", "lift": 510.0, "body": [434.2, 511.2], "ext": [428.2, 526.2], "hub": 1, "exit_top": 510.0, "exit_bottom": 436.2}], "angle_max": {"acero": 1.1, "cable": 4.5}}, "lift": [-380.0, 380.0], "power_motor": 510.0};
-const CAT = {"floron": ["Solo fija (PETG negro)", "Florones inclinados Ø110", 2, "Con el borde a 7°; tapan los cáncamos de las cuerdas y, el de la derecha, la conexión de 230 V.", "fija"], "cuelgue": ["Cuelgue (compra)", "Cables de acero inox 7×19 de 1 mm", 2, "Solo motorizada: de los tambores a la horquilla de cada polea, a plomo.", "motor"], "caja": ["Solo motorizada (PETG negro)", "Caja de motor con cuñas de 7°", 1, "Sobre cuñas atornilladas a las tablas del techo; paredes que suben hasta el techo. Lleva un anillo rozante de 3 vías para los 230 V.", "motor"], "mecanica": ["Solo motorizada (compra e impresas)", "Varilla, tambores y rodamientos", 1, "Varilla Ø8, 2 tambores de acero de Ø24 y el del cable, con el mismo diámetro útil: todo se recoge al mismo ritmo.", "motor"], "electronica": ["Solo motorizada (compra)", "Motor N20 + ESP32 + caja 230 V", 1, "Motor con sin fin y encoder, ESP32, DRV8871, fuente IRM-20-12 y anillo rozante.", "motor"], "cable": ["Eléctrico (compra)", "Cable 3 × 0,5 / 0,75 mm²", 1, "230 V a la viga. Motorizada: manguera de silicona 3 × 0,5 enrollada en su tambor; arriba cae a plomo."], "pared": ["Pared", "S1 + regulador de corte de fase + P1", 1, "Regulador para LED (trailing edge) en vez del 1-10 V; P1, solo en la motorizada."], "cuerda": ["Cuerda (compra)", "Cuerda de yute de 10 mm", 2, "De la viga a la polea; en la fija sigue hasta el cáncamo del techo, tapado por el florón."], "viga": ["Viga (PLA madera o PETG marrón)", "Viga de 140 × 12 × 10 cm", 6, "6 tramos con veta marcada y fendas; dos tabiques interiores aguantan los nudos de las cuerdas."], "herraje": ["Hierro (PETG negro)", "Herrajes de los extremos", 2, "Anillos con cabezas de perno que abrazan las puntas de la viga."], "polea": ["Hierro (PETG negro)", "Poleas", 2, "Rueda de 6 radios y horquilla, con eje M6."], "tulipa": ["Hierro (PETG negro)", "Tulipas de 21 cm", 4, "Se aprietan con el portalámparas E27 sobre un tubo roscado M10."], "vastago": ["Hierro (PETG negro)", "Vástagos", 4, "Tapan el tubo roscado entre la viga y la tulipa."], "bombilla": ["Luz (compra)", "Bombillas LED de filamento E27", 4, "Regulables, 2200 K, globo G80/G95 de 4-6 W. Solo LED."]};
+const LAMP = {"carrier": 0, "depth": 140, "watts": 24, "slope": 7, "liftTop": 410, "powerTop": 120, "power_fixed": 402.0, "rope": true, "shades": [-525.0, -175.0, 175.0, 525.0], "anchors": [{"x": -380.0, "w": 110, "h": 28, "round": true}, {"x": 380.0, "w": 110, "h": 28, "round": true}], "box": {"key": "viga-poleas", "name": "Viga de poleas", "slope": 7.0, "wedge": [3.0, 135.8], "xlow": -505.45662365267356, "spacers": [4.7, 30.6, 56.5, 82.3, 105.9, 134.1], "cable_txt": "manguera de silicona 3 \u00d7 0,5 mm\u00b2 (230 V)", "lifts": [-380.0, 380.0], "cable_in": 510.0, "start": -491.45662365267356, "end": 562.0, "brackets": [-491.45662365267356, -280.76529892213887, -70.07397419160418, 140.6173505389305, 332.3086752694652, 562.0], "rod": [-421.45662365267356, 527.1735053893057], "slip": [537.0, 567.0], "travel": 920.0, "turns": 12.3, "cord": {"core": 24.0, "width": 23, "pitch": 1.5, "helix": 18.5, "d": 23.8}, "cable": {"core": 22.9, "width": 77, "pitch": 6.0, "helix": 73.8, "d": 24.299999999999997}, "drums": [{"kind": "cuerda", "lift": -380.0, "body": [-400.5, -377.5], "ext": [-406.5, -362.5], "hub": 1, "exit_top": -380.0, "exit_bottom": -398.5}, {"kind": "cuerda", "lift": 380.0, "body": [359.5, 382.5], "ext": [344.5, 388.5], "hub": -1, "exit_top": 380.0, "exit_bottom": 361.5}, {"kind": "cable", "lift": 510.0, "body": [434.2, 511.2], "ext": [428.2, 526.2], "hub": 1, "exit_top": 510.0, "exit_bottom": 436.2}], "angle_max": {"acero": 1.1, "cable": 4.5}}, "lift": [-380.0, 380.0], "power_motor": 510.0};
+const CAT = {"floron": ["Solo fija (PETG negro)", "Florones inclinados Ø110", 2, "Con el borde a 7°; tapan los cáncamos de las cuerdas y, el de la derecha, la conexión de 230 V.", "fija"], "cuelgue": ["Cuelgue (compra)", "Cables de acero inox 7×19 de 1 mm", 2, "Solo motorizada: de los tambores a la horquilla de cada polea, a plomo.", "motor"], "caja": ["Solo motorizada (PETG negro)", "Caja de motor con separadores", 1, "Horizontal, sobre separadores de distinta altura atornillados a las tablas; las paredes suben en trapecio hasta el techo. Lleva un anillo rozante de 3 vías para los 230 V.", "motor"], "mecanica": ["Solo motorizada (compra e impresas)", "Varilla, tambores y rodamientos", 1, "Varilla Ø8, 2 tambores de acero de Ø24 y el del cable, con el mismo diámetro útil: todo se recoge al mismo ritmo.", "motor"], "electronica": ["Solo motorizada (compra)", "Motor N20 + ESP32 + caja 230 V", 1, "Motor con sin fin y encoder, ESP32, DRV8871, fuente IRM-20-12 y anillo rozante.", "motor"], "cable": ["Eléctrico (compra)", "Cable 3 × 0,5 / 0,75 mm²", 1, "230 V a la viga. Motorizada: manguera de silicona 3 × 0,5 enrollada en su tambor; arriba cae a plomo."], "pared": ["Pared", "S1 + regulador de corte de fase + P1", 1, "Regulador para LED (trailing edge) en vez del 1-10 V; P1, solo en la motorizada."], "cuerda": ["Cuerda (compra)", "Cuerda de yute de 10 mm", 2, "De la viga a la polea; en la fija sigue hasta el cáncamo del techo, tapado por el florón."], "viga": ["Viga (PLA madera o PETG marrón)", "Viga de 140 × 12 × 10 cm", 6, "6 tramos con veta marcada y fendas; dos tabiques interiores aguantan los nudos de las cuerdas."], "herraje": ["Hierro (PETG negro)", "Herrajes de los extremos", 2, "Anillos con cabezas de perno que abrazan las puntas de la viga."], "polea": ["Hierro (PETG negro)", "Poleas", 2, "Rueda de 6 radios y horquilla, con eje M6."], "tulipa": ["Hierro (PETG negro)", "Tulipas de 21 cm", 4, "Se aprietan con el portalámparas E27 sobre un tubo roscado M10."], "vastago": ["Hierro (PETG negro)", "Vástagos", 4, "Tapan el tubo roscado entre la viga y la tulipa."], "bombilla": ["Luz (compra)", "Bombillas LED de filamento E27", 4, "Regulables, 2200 K, globo G80/G95 de 4-6 W. Solo LED."]};
 const st = { s1:true, dim:80, explode:0, exT:0, mode:"fija", shape:"", fixH:70, y:0, dir:0, inside:false };
 const parts = $("parts");
 function renderParts() {
@@ -240,16 +240,20 @@ const plane = (w,h,m) => new THREE.Mesh(new THREE.PlaneGeometry(w,h), m);
 const fl = plane(6,4.4,mat.floor); fl.rotation.x = -Math.PI/2; fl.position.set(0,0,0.4); scene.add(fl);
 const bk = plane(6,CEIL,mat.wall); bk.position.set(0,CEIL/2,-1.8); scene.add(bk);
 const lf = plane(4.4,CEIL,mat.wall); lf.rotation.y = Math.PI/2; lf.position.set(-3,CEIL/2,0.4); scene.add(lf);
-let SLOPE = (LAMP.slope || 0)*Math.PI/180; const CEIL_AT = z => CEIL + (LAMP.slope !== undefined ? 0.003 + (z + 0.0424)*Math.tan(SLOPE) : 0);
-const cl = plane(6,4.4,mat.wall); cl.rotation.x = Math.PI/2 - SLOPE; cl.position.set(0,CEIL_AT(SLOPE ? 0 : 0.4),SLOPE ? 0 : 0.4); const anchorMeshes = [];
+let SLOPE = (LAMP.slope || 0)*Math.PI/180; const XLOW = (LAMP.box && LAMP.box.xlow !== undefined ? LAMP.box.xlow : 0)/1000;
+// el techo sube a lo largo de la lámpara, hacia la derecha (+x); a la izquierda de la caja queda a 3 mm de ella
+const CEIL_AT = x => CEIL + (LAMP.slope !== undefined ? 0.003 + (x - XLOW)*Math.tan(SLOPE) : 0);
+const cl = plane(6,4.4,mat.wall); cl.rotation.x = Math.PI/2; const anchorMeshes = [];
+const ceilG = new THREE.Group(); scene.add(ceilG); ceilG.add(cl);
+if (LAMP.slope !== undefined) { ceilG.position.set(XLOW, CEIL + 0.003, 0); cl.position.set(-XLOW, 0, 0.4); } else cl.position.set(0, CEIL, 0.4);
 // techo inclinado: vigas de madera a lo largo de la lámpara (como en el comedor) para que se vea la pendiente
 const rafters = [];
 if (LAMP.slope !== undefined) {
-  lf.scale.y = 1.6; lf.position.y = CEIL*0.8; bk.scale.y = 1.2; bk.position.y = CEIL*0.6;
+  lf.scale.y = 1.6; lf.position.y = CEIL*0.8; bk.scale.y = 1.8; bk.position.y = CEIL*0.9;
   const rm = M(0xa8743f,{roughness:.7}), plank = M(0xe9e2d6,{roughness:.9}); cl.material = plank;
-  for (let z = -1.925; z <= 2.6; z += 0.55) { const r = new THREE.Mesh(new THREE.BoxGeometry(6, 0.12, 0.08), rm); r.userData.z = z; scene.add(r); rafters.push(r); }
+  for (let z = -1.925; z <= 2.6; z += 0.55) { const r = new THREE.Mesh(new THREE.BoxGeometry(6, 0.12, 0.08), rm); r.position.set(-XLOW, -0.06, z); ceilG.add(r); rafters.push(r); }
 }
-function placeRafters() { rafters.forEach(r => { r.rotation.x = SLOPE; r.position.set(0, CEIL_AT(r.userData.z) - 0.06/Math.cos(SLOPE), r.userData.z); }); }
+function placeRafters() { ceilG.rotation.z = LAMP.slope !== undefined ? SLOPE : 0; }
 placeRafters(); scene.add(cl);
 scene.add(boxM(1.8,0.04,0.9,mat.wood,0,TABLE-0.02,0));
 [[-.8,-.36],[.8,-.36],[-.8,.36],[.8,.36]].forEach(([x,z]) => scene.add(boxM(0.06,TABLE-0.04,0.06,mat.wood,x,(TABLE-0.04)/2,z)));
@@ -267,15 +271,15 @@ mat.jute = M(0xb8955f,{roughness:.95});
 // ----- techo: florón (fija) y caja de motor (motorizada) -----
 const fixG = new THREE.Group(), motG = new THREE.Group(); scene.add(fixG, motG);
 if (LAMP.anchors) LAMP.anchors.forEach(a => {   // florones sobre cada cable, con el borde de arriba a la pendiente del techo
-  let fm; if (a.round) { fm = new THREE.Mesh(new THREE.CylinderGeometry(a.w/2000*0.86, a.w/2000, a.h/1000, 48), mat.petg); fm.position.set(a.x/1000, CEIL_AT(0) - a.h/2000, 0); }
-  else fm = boxM(a.w/1000, a.h/1000, a.d/1000, mat.petg, a.x/1000, CEIL_AT(0) - a.h/2000, 0);
-  add(fm, "floron", fixG); anchorMeshes.push([fm, a.h/2000]);
-  if (a.driver) anchorMeshes.push([add(boxM(0.148,0.030,0.040,mat.driver,a.x/1000,CEIL_AT(0) - 0.017,0), "driver", fixG), 0.017]);
+  let fm; if (a.round) { fm = new THREE.Mesh(new THREE.CylinderGeometry(a.w/2000*0.86, a.w/2000, a.h/1000, 48), mat.petg); fm.position.set(a.x/1000, CEIL_AT(a.x/1000) - a.h/2000, 0); }
+  else fm = boxM(a.w/1000, a.h/1000, a.d/1000, mat.petg, a.x/1000, CEIL_AT(a.x/1000) - a.h/2000, 0);
+  add(fm, "floron", fixG); anchorMeshes.push([fm, a.h/2000, a.x/1000]);
+  if (a.driver) anchorMeshes.push([add(boxM(0.148,0.030,0.040,mat.driver,a.x/1000,CEIL_AT(a.x/1000) - 0.017,0), "driver", fixG), 0.017, a.x/1000]);
 }); else {
 add(boxM(0.245,0.045,0.095,mat.petg,0,CEIL-0.0225,0), "floron", fixG);
 add(boxM(0.163,0.032,0.043,mat.driver,0,CEIL-0.016,0), "driver", fixG);
 }
-const fixTop = () => LAMP.anchors ? CEIL_AT(0) - Math.max(...LAMP.anchors.map(a => a.h))/1000 : CEIL - 0.045;
+const fixTop = x => { if (!LAMP.anchors) return CEIL - 0.045; const a = LAMP.anchors.reduce((p, q) => Math.abs(q.x/1000 - x) < Math.abs(p.x/1000 - x) ? q : p); return CEIL_AT(a.x/1000) - a.h/1000; };
 
 function makeBox(B, X, G, P) {
   P = Object.assign({caja:"caja", mec:"mecanica", ele:"electronica", drv:"driver", cuerda:"cuelgue", cable:"cable"}, P || {});
@@ -285,10 +289,17 @@ function makeBox(B, X, G, P) {
     add(boxM(L,0.0024,W,carcMat,cx,CEIL-H+0.0012,0), P.caja, G, [0,-0.12,0.1]);
     [-1,1].forEach(s => add(boxM(L,H,0.0024,carcMat,cx,y0,s*(W/2-0.0012)), P.caja, G, [0,-0.12,0.1]));
   }
-  const wedges = [];
-  if (B.wedge) for (let i = 0; i < B.brackets.length - 1; i++) {   // paredes que suben hasta el techo inclinado (cuñas)
-    const a = X(B.brackets[i]), b = X(B.brackets[i + 1]), L = b - a, cx = (a + b)/2;
-    [[-1, B.wedge[0]], [1, B.wedge[1]]].forEach(([s, w]) => { const m = add(boxM(L, 1, 0.0024, carcMat, cx, CEIL + w/2000, s*(W/2 - 0.0012)), P.caja, G, [0,-0.12,0.1]); m.scale.y = w/1000; wedges.push([m, s]); });
+  const wg = new THREE.Group(); G.add(wg);   // paredes que suben hasta el techo inclinado y separadores de los soportes
+  const XL = (B.xlow !== undefined ? B.xlow : B.start)/1000, wm = carcMat.clone(); wm.side = THREE.DoubleSide;
+  function buildWedges(s) {
+    while (wg.children.length) wg.remove(wg.children[0]);
+    if (!s) return [];
+    const h = x => 0.003 + (x - XL)*Math.tan(s), trap = (a, b, z) => {
+      const sh = new THREE.Shape([new THREE.Vector2(a, 0), new THREE.Vector2(b, 0), new THREE.Vector2(b, h(b)), new THREE.Vector2(a, h(a))]);
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), wm); m.position.set(0, CEIL, z); wg.add(m); };
+    for (let i = 0; i < B.brackets.length - 1; i++) [-1, 1].forEach(sz => trap(X(B.brackets[i]), X(B.brackets[i + 1]), sz*W/2));
+    [X(B.start - 14), X(B.end + 14)].forEach(x => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.003, h(x), W), wm); m.position.set(x, CEIL + h(x)/2, 0); wg.add(m); });
+    return B.brackets.map(mm => { const x = X(mm), hh = h(x); const m = new THREE.Mesh(new THREE.BoxGeometry(0.02, hh, W - 0.005), mat.petg); m.position.set(x, CEIL + hh/2, 0); wg.add(m); return hh*1000; });
   }
   B.brackets.forEach(mm => { add(boxM(0.02,0.008,W-0.005,mat.petg,X(mm),CEIL-0.004,0), P.caja, G); add(boxM(0.02,0.034,0.034,mat.petg,X(mm),CEIL-0.025,AXZ), P.caja, G); });
   [B.start - 14, B.end + 14].forEach((mm, i) => add(boxM(0.003,H,W,mat.petg,X(mm),y0,0), P.caja, G, [i ? 0.08 : -0.08,0,0]));
@@ -314,7 +325,7 @@ function makeBox(B, X, G, P) {
   add(boxM(Math.min(0.158, span/1000*0.25),0.042,0.032,mat.petg,X(B.start + span*0.82),CEIL-0.024,-0.024), P.ele, G, [0,-0.06,0]);
   return {
     drums,
-    setWedge(w0, w1) { wedges.forEach(([m, s]) => { const w = s < 0 ? w0 : w1; m.scale.y = Math.max(0.0001, w/1000); m.position.y = CEIL + w/2000; if (m.userData.base) m.userData.base.y = m.position.y; }); },
+    setSlope(s) { return buildWedges(s); },
     // lag = metros que faltan para estar arriba del todo; devuelve el punto de salida de cada cable
     update(lag) {
       return drums.map(d => {
@@ -406,10 +417,10 @@ function update(dt) {
   carcMat.opacity = st.inside || e > 0.05 ? 0.18 : 1; carcMat.depthWrite = carcMat.opacity === 1;
   const top = st.y + LTOP + 0.04*e, A = LAMP.anchors;
   LAMP.lift.forEach((l,i) => {
-    const from = mot ? ex[i] : A ? new THREE.Vector3(l/1000, fixTop(), 0) : new THREE.Vector3(Math.sign(l)*0.11, CEIL - 0.045, 0), to = new THREE.Vector3(l/1000*(1 + 0.15*e), top, 0);
+    const from = mot ? ex[i] : A ? new THREE.Vector3(l/1000, fixTop(l/1000), 0) : new THREE.Vector3(Math.sign(l)*0.11, CEIL - 0.045, 0), to = new THREE.Vector3(l/1000*(1 + 0.15*e), top, 0);
     const rope = ropes && !mot; stretch(rope ? ropes[i] : lifts[i], from, to); lifts[i].visible = !rope; if (ropes) ropes[i].visible = rope; });
   const pf = (LAMP.power_fixed ?? 4)/1000, pTop = st.y + (LAMP.powerTop ?? LAMP.liftTop ?? 5)/1000 + 0.04*e;
-  stretch(power, mot ? ex[2] : A ? new THREE.Vector3(pf, fixTop(), 0.004) : new THREE.Vector3(0.004, CEIL - 0.045, 0), new THREE.Vector3((mot ? LAMP.power_motor/1000 : pf)*(1 + 0.15*e), pTop, 0.004));
+  stretch(power, mot ? ex[2] : A ? new THREE.Vector3(pf, fixTop(pf), 0.004) : new THREE.Vector3(0.004, CEIL - 0.045, 0), new THREE.Vector3((mot ? LAMP.power_motor/1000 : pf)*(1 + 0.15*e), pTop, 0.004));
   const on = st.s1 ? st.dim/100 : 0;
   mat.diff.emissiveIntensity = on*2.2; mat.led.emissiveIntensity = on*2; lights.forEach(l => l.intensity = on*1.3);
   s1led.material.emissiveIntensity = st.s1 ? 2 : 0; knob.rotation.z = -((st.dim - 10)/90)*4.4 + 2.2;
@@ -436,11 +447,11 @@ const press = d => { if (st.mode !== "motor") return; if (st.dir === d) st.dir =
 ["bUp","oUp"].forEach(id => $(id).onclick = () => press(1)); ["bDn","oDn"].forEach(id => $(id).onclick = () => press(-1));
 $("oFix").oninput = e => st.fixH = +e.target.value;
 function setSlope(deg) {           // inclinación del techo: techo, cuñas de la caja y florones
-  SLOPE = deg*Math.PI/180; cl.rotation.x = Math.PI/2 - SLOPE; cl.position.y = CEIL_AT(0); placeRafters();
-  anchorMeshes.forEach(([m, hh]) => { m.position.y = CEIL_AT(0) - hh; if (m.userData.base) m.userData.base.y = m.position.y; });
-  const w1 = 3 + 84.8*Math.tan(SLOPE); BOX.setWedge(3, w1);
+  SLOPE = deg*Math.PI/180; placeRafters();
+  anchorMeshes.forEach(([m, hh, x]) => { m.position.y = CEIL_AT(x) - hh; if (m.userData.base) m.userData.base.y = m.position.y; });
+  const sp = BOX.setSlope(SLOPE), w1 = sp.length ? Math.max(...sp) : 0;
   $("slopeV").textContent = `${deg}°`; if ($("sSlope")) $("sSlope").textContent = deg ? `inclinado ${deg}°` : "plano";
-  $("slopeNote").innerHTML = deg ? `Cuñas de la caja de motor: de 3 a ${w1.toFixed(1).replace(".", ",")} mm. Florones con el borde a ${deg}°.` + (deg !== LAMP.slope ? ` <b>Las piezas del paquete están hechas para ${LAMP.slope}°</b>: para ${deg}° cambia <code>slope</code> en caja_motor.py y <code>SLOPE</code> en el generador de la viga y vuelve a generarlas.` : " Son las piezas que van en el paquete.") : "Techo plano: no hacen falta cuñas.";
+  $("slopeNote").innerHTML = deg ? `El techo sube hacia la derecha. Separadores de los soportes de la caja: ${sp.map(v => Math.round(v)).join(", ")} mm (de izquierda a derecha). Florones con el borde a ${deg}°.` + (deg !== LAMP.slope ? ` <b>Las piezas del paquete están hechas para ${LAMP.slope}°</b>: para ${deg}° cambia <code>slope</code> en caja_motor.py y <code>SLOPE</code> en el generador de la viga y vuelve a generarlas.` : " Son las piezas que van en el paquete.") : "Techo plano: no hacen falta cuñas.";
 }
 if ($("slope")) { $("slope").oninput = e => setSlope(+e.target.value); setSlope(LAMP.slope); }
 const setS1 = v => { st.s1 = v; ["bS1","oS1"].forEach(id => $(id).setAttribute("aria-pressed", v)); };

@@ -143,7 +143,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 </style>
 <section class="band" style="padding-top:0">
   <h2 style="font-size:22px;margin-bottom:4px">Todas las piezas</h2>
-  <p class="note" style="margin:0 0 14px">Toca una pieza para resaltarla en la escena. Las cantidades son las de la lista de impresión y de compra. Las medidas son las de los STL; los colores y la luz son aproximados.</p>
+  <p class="note" style="margin:0 0 14px">Toca una pieza para resaltarla en la escena. Los colores y la luz son aproximados.</p>
   <div class="parts" id="parts"></div>
 </section>
 
@@ -155,12 +155,12 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .dl a{color:var(--glow);overflow-wrap:anywhere}.dl span{color:var(--mute);white-space:nowrap;font-size:14px}
 </style>
 <section class="band" style="padding-top:0" id="descargas">
-  <h2 style="font-size:22px;margin-bottom:14px">Descargas</h2>
+  <h2 style="font-size:22px;margin-bottom:14px">Cómo se hace</h2>
   <div class="dl">
-    <div><h3>Documentación</h3><ul><li><a href="esquema/esquema_electrico.pdf">Esquema eléctrico (PDF)</a><span>64 KB</span></li><li><a href="esquema/esquema_electrico.png">Esquema eléctrico (imagen)</a><span>353 KB</span></li><li><a href="GUIA-MONTAJE.md">Guía de montaje y lista de compra</a><span>6 KB</span></li></ul></div>
-    <div><h3>Piezas para imprimir · con contraseña</h3>
+    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir (21 STL)</li><li>Esquema eléctrico completo (PDF e imagen)</li><li>Guía de montaje (PDF)</li><li>Lista de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
+    <div><h3>Descarga con contraseña</h3>
       <form class="lock" id="lock">
-        <p>Los STL y los generadores no son de descarga libre. Si quieres imprimir la lámpara, pide la contraseña al autor.</p>
+        <p>La maqueta es libre para verla. Lo necesario para construirla (piezas, esquema, guía y lista de la compra) va protegido: si la quieres hacer, pide la contraseña al autor.</p>
         <label for="pw">Contraseña</label>
         <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button id="pwGo">Descargar</button></div>
         <p id="pwMsg" role="status"></p>
@@ -194,9 +194,9 @@ f.addEventListener("submit", async e => {
     try { zip = await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(21,33)}, key, b.slice(33)); }
     catch { say("Contraseña incorrecta. Pídesela al autor de la lámpara.", "err"); return; }
     const url = URL.createObjectURL(new Blob([zip], {type:"application/zip"}));
-    const a = document.createElement("a"); a.href = url; a.download = "lampara-seno-piezas.zip"; document.body.append(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = url; a.download = "lampara-seno.zip"; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    say("Listo: se ha descargado lampara-seno-piezas.zip", "ok");
+    say("Listo: se ha descargado lampara-seno.zip", "ok");
   } catch (err) { say(err.message, "err"); }
   finally { btn.disabled = false; }
 });

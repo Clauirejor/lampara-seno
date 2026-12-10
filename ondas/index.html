@@ -143,16 +143,12 @@ header a{font-size:15px}
 .lock button:disabled{opacity:.6}#pwMsg.err{color:#ff8a7a}#pwMsg.ok{color:var(--glow)}
 </style>
 <section class="band" style="padding-top:0" id="descargas">
-  <h2 style="font-size:22px;margin-bottom:14px">Descargas</h2>
+  <h2 style="font-size:22px;margin-bottom:14px">Cómo se hace</h2>
   <div class="dl">
-    <div><h3>Documentación</h3><ul>
-      <li><a href="esquema/esquema_ondas.pdf">Esquema eléctrico (PDF)</a><span>PDF</span></li>
-      <li><a href="esquema/esquema_ondas.png">Esquema eléctrico (imagen)</a><span>PNG</span></li>
-      <li><a href="GUIA-ONDAS.md">Guía de montaje y lista de compra</a><span>texto</span></li>
-    </ul></div>
-    <div><h3>Piezas para imprimir · con contraseña</h3>
+    <div><h3>Qué incluye</h3><ul><li>Piezas para imprimir (23 STL, los dos modelos)</li><li>Esquema eléctrico (PDF e imagen)</li><li>Guía de montaje (PDF)</li><li>Lista de la compra (PDF)</li><li>Generadores para cambiar las medidas</li></ul></div>
+    <div><h3>Descarga con contraseña</h3>
       <form class="lock" id="lock">
-        <p>Los STL y el generador no son de descarga libre. Si quieres imprimir la lámpara, pide la contraseña al autor.</p>
+        <p>La maqueta es libre para verla. Lo necesario para construirla (piezas, esquema, guía y lista de la compra) va protegido: si la quieres hacer, pide la contraseña al autor.</p>
         <label for="pw">Contraseña</label>
         <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button id="pwGo">Descargar</button></div>
         <p id="pwMsg" role="status"></p>
@@ -185,9 +181,9 @@ f.addEventListener("submit", async e => {
     try { zip = await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(21,33)}, key, b.slice(33)); }
     catch { say("Contraseña incorrecta. Pídesela al autor de la lámpara.", "err"); return; }
     const url = URL.createObjectURL(new Blob([zip], {type:"application/zip"}));
-    const a = document.createElement("a"); a.href = url; a.download = "ondas-en-el-agua-piezas.zip"; document.body.append(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = url; a.download = "ondas-en-el-agua.zip"; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    say("Listo: se ha descargado ondas-en-el-agua-piezas.zip", "ok");
+    say("Listo: se ha descargado ondas-en-el-agua.zip", "ok");
   } catch (err) { say(err.message, "err"); }
   finally { btn.disabled = false; }
 });

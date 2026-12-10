@@ -6,6 +6,7 @@
 - **Órbitas**: tres anillos inclinados que se cruzan, fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/orbitas/
 - **Órbitas perfectas**: los mismos tres anillos, redondos de verdad (arcos curvos), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/orbitas-perfectas/
 - **Lluvia**: trece barras de luz en onda (hexagonales, redondas u ovaladas), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/lluvia/
+- **Gotas**: once gotas planas (hexagonales o redondas) que miran hacia abajo a alturas alternas, fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/gotas/
 
 ![Vista previa](img/vista_previa_lampara.png)
 
@@ -23,4 +24,5 @@ Lo necesario para construirlas va cifrado (AES-256) y se descarga desde la secci
 | `orbitas/` y `orbitas/descargas/orbitas.enc` | Maqueta y paquete cifrado de Órbitas |
 | `orbitas-perfectas/` y `orbitas-perfectas/descargas/orbitas-perfectas.enc` | Maqueta y paquete cifrado de Órbitas perfectas |
 | `lluvia/` y `lluvia/descargas/lluvia.enc` | Maqueta y paquete cifrado de Lluvia |
+| `gotas/` y `gotas/descargas/gotas.enc` | Maqueta y paquete cifrado de Gotas |
 | `vendor/` | three.js r128 |

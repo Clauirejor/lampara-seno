@@ -221,7 +221,8 @@ const CAT = {
   base_medio:["Lámpara (PETG negro)","Mitad de inicio y de final",4,"Medios tramos de 120 mm para los extremos (base_medio_inicio y base_medio_final)."],
   difusor:["Lámpara (PETG blanco)","Difusor (cúpula)",10,"Va encajado en las ranuras, debajo de la tira COB de 24 V."],
   separador:["Lámpara (PETG negro)","Separador liso",4,"Une las dos ondas en los cruces intermedios."],
-  cuelgue:["Lámpara (PETG negro)","Separador de cuelgue",5,"Lleva el agujero para la cuerda; uno de ellos lleva también el paso del cable."],
+  cuelgue:["Lámpara (PETG negro)","Separador de cuelgue",5,"Lleva el agujero para la cuerda."],
+  sep_extremo:["Lámpara (PETG negro)","Separador del extremo",2,"Cierra las puntas. En el de la derecha entra el cable de 24 V, justo debajo de su tambor."],
   tapa_lamp:["Lámpara (PETG negro)","Tapa de extremo de la onda",4,"Cierra las puntas de cada onda."],
   tira:["Lámpara (eléctrico)","Tira COB 24 V 2700 K",2,"Una por onda, unos 1,28 m cada una, conectadas en paralelo."],
   carcasa:["Caja del techo (PETG negro)","Tramo de carcasa",5,"Cinco tramos de 250 mm, con ranuras para las cuerdas y rejillas del driver."],
@@ -229,9 +230,9 @@ const CAT = {
   sop_motor:["Caja del techo (PETG negro)","Soporte del motor",1,"Extremo izquierdo, con bandeja para el N20."],
   sop_anillo:["Caja del techo (PETG negro)","Soporte del anillo rozante",1,"Extremo derecho."],
   tapa_caja:["Caja del techo (PETG negro)","Tapa de extremo de la caja",2,"Se pega por fuera de los soportes de los extremos."],
-  tambor:["Caja del techo (PETG negro)","Tambor de cuerda",5,"Ranura helicoidal: la cuerda se enrolla en una sola capa."],
-  tambor_cable:["Caja del techo (PETG negro)","Tambor del cable 24 V",1,"Enrolla el cable de la lámpara a la vez que las cuerdas."],
-  varilla:["Mecánica (compra)","Varilla de acero Ø8",1,"1,13 m sobre 4 rodamientos 608ZZ."],
+  tambor:["Caja del techo (PETG negro)","Tambor de cuerda",5,"Ranura helicoidal en una sola capa. Va 13 mm a la izquierda de su cuelgue: con la lámpara arriba, la cuerda cae a plomo."],
+  tambor_cable:["Caja del techo (PETG negro)","Tambor del cable 24 V",1,"Mismo diámetro útil que los de las cuerdas: recoge el cable al mismo ritmo que sube la lámpara. Arriba, el cable cae a plomo sobre su entrada."],
+  varilla:["Mecánica (compra)","Varilla de acero Ø8",1,"1,14 m sobre 4 rodamientos 608ZZ."],
   cuerda:["Mecánica (compra)","Cuerda Dyneema",5,"Una por cuelgue; no lleva corriente."],
   cable:["Mecánica (compra)","Cable 2 × 0,5 silicona",1,"Lleva los 24 V a la lámpara."],
   anillo:["Mecánica (compra)","Anillo rozante 2 vías",1,"Pasa los 24 V al tambor que gira."],
@@ -331,21 +332,27 @@ for (let i = 0; i < 5; i++) {
   if (part === "sop_rod") add(cylX(0.0111,0.0072,mat.steel,X(mm)+0.006,AXY,AXZ), part, boxG);
 });
 [-14,1264].forEach(mm => add(boxM(0.003,0.0524,0.0848,mat.petg,X(mm),CEIL-0.0262,BZ), "tapa_caja", boxG, [mm < 0 ? -0.08 : 0.08,0,0]));
-add(cylX(0.004,1.125,mat.steel,X(632),AXY,AXZ), "varilla", boxG);
+add(cylX(0.004,1.14,mat.steel,X(640),AXY,AXZ), "varilla", boxG);
 const CORDS = [120,360,600,840,1080], drums = [], wraps = [];
+// recorrido y hélices: con la lámpara arriba, cuerdas y cable bajan a plomo sobre su cuelgue
+const TRAVEL = (CEIL - 0.0524 - 0.02 - 0.027) - (TABLE + 0.70 + 0.0336), DRUM_C = Math.PI*0.021;
+const TURNS = TRAVEL/DRUM_C, CORD_H = TURNS*0.0025, CABLE_H = TURNS*0.005, CABLE_IN = 1197.5;
+const CDX = X(CABLE_IN) - CABLE_H/2 - 0.0005;
 CORDS.forEach(mm => {
-  const d = new THREE.Group(); d.position.set(X(mm),AXY,AXZ); boxG.add(d);
+  const d = new THREE.Group(); d.position.set(X(mm) + 0.022 - CORD_H,AXY,AXZ); boxG.add(d);
   const core = add(cylX(0.010,0.044,mat.petg,0,0,0), "tambor", d);
   [-1,1].forEach(s => { const f = add(new THREE.Mesh(new THREE.CylinderGeometry(s<0?0.016:0.010,s<0?0.010:0.016,0.006,32), mat.petg), "tambor", d); f.rotation.z = Math.PI/2; f.position.x = s*0.025; });
   const mark = boxM(0.04,0.003,0.002,M(0xff9a2a),0,0.0105,0); d.add(mark);
   const w = add(cylX(0.0112,1,mat.cord,0,0,0), "cuerda", d); w.userData.left = -0.022; w.userData.dyn = true; wraps.push(w); drums.push(d);
 });
-const cdrum = new THREE.Group(); cdrum.position.set(X(1150),AXY,AXZ); boxG.add(cdrum);
-add(cylX(0.015,0.08,mat.petg,0,0,0), "tambor_cable", cdrum);
-[-1,1].forEach(s => add(cylX(0.022,0.004,mat.petg,s*0.042,0,0), "tambor_cable", cdrum));
-cdrum.add(boxM(0.07,0.003,0.002,M(0xff9a2a),0,0.0155,0));
-const cwrap = add(cylX(0.0175,1,mat.cable,0,0,0), "cable", cdrum); cwrap.userData.dyn = true;
-add(cylX(0.00625,0.03,mat.motor,X(1222),AXY,AXZ), "anillo", boxG);
+const cdrum = new THREE.Group(); cdrum.position.set(CDX,AXY,AXZ); boxG.add(cdrum);
+add(cylX(0.0105,0.072,mat.petg,0,0,0), "tambor_cable", cdrum);
+[-1,1].forEach(s => { const f = add(new THREE.Mesh(new THREE.CylinderGeometry(s<0?0.0165:0.0105,s<0?0.0105:0.0165,0.006,32), mat.petg), "tambor_cable", cdrum); f.rotation.z = Math.PI/2; f.position.x = s*0.039; });
+add(cylX(0.008,0.009,mat.petg,-0.0465,0,0), "tambor_cable", cdrum);
+cdrum.add(boxM(0.065,0.003,0.002,M(0xff9a2a),0,0.0105,0));
+const cwrap = add(cylX(0.0128,1,mat.cable,0,0,0), "cable", cdrum); cwrap.userData.dyn = true;
+add(cylX(0.00625,0.03,mat.motor,X(1240),AXY,AXZ), "anillo", boxG);
+add(cylX(0.0055,0.02,M(0x9a8f80,{roughness:.6}),X(1217),AXY,AXZ), "anillo", boxG);
 add(boxM(0.03,0.012,0.012,mat.motor,X(35),AXY,AXZ), "motor", boxG);
 add(cylX(0.006,0.025,mat.steel,X(62),AXY,AXZ), "motor", boxG);
 add(boxM(0.163,0.032,0.043,mat.driver,X(621),CEIL-0.016,BZ-0.018), "driver", boxG, [0,-0.06,0]);
@@ -393,6 +400,7 @@ const w2 = wave(); w2.rotation.y = Math.PI; w2.position.z = 0.018; lamp.add(w2);
 w2.traverse(o => { if (o.userData.ex) o.userData.ex = [-o.userData.ex[0], o.userData.ex[1], -o.userData.ex[2]]; });
 for (let k = 1; k <= 9; k++) { const mm = k*120, hang = k % 2 === 1;
   add(boxM(0.008,0.010,0.016,mat.petg,X(mm),-0.003,0), hang ? "cuelgue" : "separador", lamp, [0,0.04,0]); }
+[4,1196].forEach(mm => add(boxM(0.008,0.011,0.016,mat.petg,X(mm),-0.0025,0), "sep_extremo", lamp, [0,0.04,0]));
 const lampLights = [-0.4,0,0.4].map(x => { const l = new THREE.PointLight(0xffc98a,0,3.2,2); l.position.set(x,-0.06,0); lamp.add(l); return l; });
 // cuerdas y cable
 const cordMeshes = CORDS.map(() => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.001,0.001,1,6), mat.cord), "cuerda"); c.userData.dyn = true; return c; });
@@ -403,7 +411,6 @@ function stretch(mesh, a, b) { const d = new THREE.Vector3().subVectors(b,a), L 
 // ---------- estado y animación ----------
 const YMIN = TABLE + 0.70 + 0.0336, YMAX = CEIL - 0.0524 - 0.02 - 0.027, SPEED = 0.07;
 const st = { y:YMIN, dir:0, auto:false, s1:true, s2:false, s3:false, dim:80, explode:0, exT:0, inside:false };
-const DRUM_C = Math.PI*0.021, CDRUM_C = Math.PI*0.035;
 function update(dt) {
   if (st.dir) { st.y += st.dir*SPEED*dt; if (st.y >= YMAX) { st.y = YMAX; st.dir = 0; st.auto = false; } if (st.y <= YMIN) { st.y = YMIN; st.dir = 0; } }
   st.explode += (st.exT - st.explode)*Math.min(1, dt*4);
@@ -411,11 +418,12 @@ function update(dt) {
   const wound = st.y - YMIN, turns = wound/DRUM_C;
   drums.forEach(d => d.rotation.x = -turns*2*Math.PI);
   wraps.forEach(w => { const len = Math.max(0.0005, turns*0.0025); w.scale.set(1,len,1); w.position.x = w.userData.left + len/2; });
-  cdrum.rotation.x = -(wound/CDRUM_C)*2*Math.PI;
-  const cl = Math.max(0.0005, wound/CDRUM_C*0.006); cwrap.scale.set(1,cl,1); cwrap.position.x = -0.038 + cl/2;
+  cdrum.rotation.x = -turns*2*Math.PI;
+  const cl = Math.max(0.0005, turns*0.005); cwrap.scale.set(1,cl,1); cwrap.position.x = -CABLE_H/2 + cl/2;
   const e = st.explode, ly = lamp.position.y;
-  CORDS.forEach((mm,i) => stretch(cordMeshes[i], new THREE.Vector3(X(mm), AXY - 0.011, 0), new THREE.Vector3(X(mm) + X(mm)*0.15*e, ly + 0.002 + 0.04*e, 0)));
-  stretch(cableMesh, new THREE.Vector3(X(1150), AXY - 0.017, BZ + 0.0025), new THREE.Vector3(X(1080) + X(1080)*0.15*e, ly + 0.002 + 0.04*e, 0.004));
+  const lag = TRAVEL - wound;  // lo que falta por enrollar: la salida se aleja de la plomada
+  CORDS.forEach((mm,i) => stretch(cordMeshes[i], new THREE.Vector3(X(mm) - lag/DRUM_C*0.0025, AXY - 0.011, 0), new THREE.Vector3(X(mm) + X(mm)*0.15*e, ly + 0.002 + 0.04*e, 0)));
+  stretch(cableMesh, new THREE.Vector3(X(CABLE_IN) - lag/DRUM_C*0.005, AXY - 0.0128, 0), new THREE.Vector3(X(CABLE_IN) + X(CABLE_IN)*0.15*e, ly + 0.0085 + 0.04*e, 0));
   pickables.forEach(o => { if (o.userData.dyn || o.parent === wallG) return;
     const [a,b,c] = o.userData.ex, bp = o.userData.base, inLamp = o.parent === w1 || o.parent === w2 || o.parent === lamp;
     const spread = inLamp ? (o.userData.cx ?? bp.x)*0.15 : 0;

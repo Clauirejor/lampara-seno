@@ -7,6 +7,8 @@
 - **Órbitas perfectas**: los mismos tres anillos, redondos de verdad (arcos curvos), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/orbitas-perfectas/
 - **Lluvia**: trece barras de luz en onda (hexagonales, redondas u ovaladas), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/lluvia/
 - **Gotas**: once gotas planas (hexagonales o redondas) que miran hacia abajo a alturas alternas, fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/gotas/
+- **Viga rústica**: viga de madera vieja con abrazaderas de hierro y luz abajo y arriba, para techo inclinado (7°), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/viga-rustica/
+- **Viga de poleas**: viga con herrajes, cuerdas de yute con poleas y 4 tulipas con bombillas de filamento (230 V), para techo inclinado (7°), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/viga-poleas/
 
 ![Vista previa](img/vista_previa_lampara.png)
 

@@ -241,7 +241,16 @@ const fl = plane(6,4.4,mat.floor); fl.rotation.x = -Math.PI/2; fl.position.set(0
 const bk = plane(6,CEIL,mat.wall); bk.position.set(0,CEIL/2,-1.8); scene.add(bk);
 const lf = plane(4.4,CEIL,mat.wall); lf.rotation.y = Math.PI/2; lf.position.set(-3,CEIL/2,0.4); scene.add(lf);
 let SLOPE = (LAMP.slope || 0)*Math.PI/180; const CEIL_AT = z => CEIL + (LAMP.slope !== undefined ? 0.003 + (z + 0.0424)*Math.tan(SLOPE) : 0);
-const cl = plane(6,4.4,mat.wall); cl.rotation.x = Math.PI/2 - SLOPE; cl.position.set(0,CEIL_AT(SLOPE ? 0 : 0.4),SLOPE ? 0 : 0.4); const anchorMeshes = []; scene.add(cl);
+const cl = plane(6,4.4,mat.wall); cl.rotation.x = Math.PI/2 - SLOPE; cl.position.set(0,CEIL_AT(SLOPE ? 0 : 0.4),SLOPE ? 0 : 0.4); const anchorMeshes = [];
+// techo inclinado: vigas de madera a lo largo de la lámpara (como en el comedor) para que se vea la pendiente
+const rafters = [];
+if (LAMP.slope !== undefined) {
+  lf.scale.y = 1.6; lf.position.y = CEIL*0.8; bk.scale.y = 1.2; bk.position.y = CEIL*0.6;
+  const rm = M(0xa8743f,{roughness:.7}), plank = M(0xe9e2d6,{roughness:.9}); cl.material = plank;
+  for (let z = -1.925; z <= 2.6; z += 0.55) { const r = new THREE.Mesh(new THREE.BoxGeometry(6, 0.12, 0.08), rm); r.userData.z = z; scene.add(r); rafters.push(r); }
+}
+function placeRafters() { rafters.forEach(r => { r.rotation.x = SLOPE; r.position.set(0, CEIL_AT(r.userData.z) - 0.06/Math.cos(SLOPE), r.userData.z); }); }
+placeRafters(); scene.add(cl);
 scene.add(boxM(1.8,0.04,0.9,mat.wood,0,TABLE-0.02,0));
 [[-.8,-.36],[.8,-.36],[-.8,.36],[.8,.36]].forEach(([x,z]) => scene.add(boxM(0.06,TABLE-0.04,0.06,mat.wood,x,(TABLE-0.04)/2,z)));
 // placa de pared
@@ -427,7 +436,7 @@ const press = d => { if (st.mode !== "motor") return; if (st.dir === d) st.dir =
 ["bUp","oUp"].forEach(id => $(id).onclick = () => press(1)); ["bDn","oDn"].forEach(id => $(id).onclick = () => press(-1));
 $("oFix").oninput = e => st.fixH = +e.target.value;
 function setSlope(deg) {           // inclinación del techo: techo, cuñas de la caja y florones
-  SLOPE = deg*Math.PI/180; cl.rotation.x = Math.PI/2 - SLOPE; cl.position.y = CEIL_AT(0);
+  SLOPE = deg*Math.PI/180; cl.rotation.x = Math.PI/2 - SLOPE; cl.position.y = CEIL_AT(0); placeRafters();
   anchorMeshes.forEach(([m, hh]) => { m.position.y = CEIL_AT(0) - hh; if (m.userData.base) m.userData.base.y = m.position.y; });
   const w1 = 3 + 84.8*Math.tan(SLOPE); BOX.setWedge(3, w1);
   $("slopeV").textContent = `${deg}°`; if ($("sSlope")) $("sSlope").textContent = deg ? `inclinado ${deg}°` : "plano";

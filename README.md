@@ -2,6 +2,8 @@
 
 - **Lámpara Seno**: dos ondas de luz desfasadas que suben y bajan con motor. Maqueta: https://clauirejor.github.io/lampara-seno/
 - **Ondas en el agua**: tres anillos hexagonales escalonados, colgados o al techo. Maqueta: https://clauirejor.github.io/lampara-seno/ondas/
+- **Órbitas**: tres anillos inclinados que se cruzan, fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/orbitas/
+- **Lluvia**: trece barras de luz en onda (hexagonales, redondas u ovaladas), fija o motorizada. Maqueta: https://clauirejor.github.io/lampara-seno/lluvia/
 
 ![Vista previa](img/vista_previa_lampara.png)
 
@@ -15,4 +17,6 @@ Lo necesario para construirlas va cifrado (AES-256) y se descarga desde la secci
 | `descargas/piezas.enc` | Paquete cifrado de la Seno |
 | `ondas/index.html` | Maqueta de Ondas en el agua |
 | `ondas/descargas/ondas.enc` | Paquete cifrado de Ondas |
+| `orbitas/` y `orbitas/descargas/orbitas.enc` | Maqueta y paquete cifrado de Órbitas |
+| `lluvia/` y `lluvia/descargas/lluvia.enc` | Maqueta y paquete cifrado de Lluvia |
 | `vendor/` | three.js r128 |
